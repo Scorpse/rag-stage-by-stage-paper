@@ -195,7 +195,7 @@ All four answers that the judge undervalued come from the starting system, so it
 
 \subsection{Use of a language model as an assistant}
 \label{sec:assist}
-Claude Opus 5.6 (Anthropic) was used as an assistant to read the questions, their sources and part of the answers used to test the judges, and to help write the code, search the literature and draft this text; the author is responsible for all of it.
+Claude Opus 5.6 (Anthropic) was used as an assistant to read the questions, their sources and part of the answers used to test the judges, and to help write the code, search the literature and draft this text. It also set up the test framework and ran and monitored the process, which included downloading the models, cleaning up and reporting the status of the runs. The author reviewed all the code and graded answers by hand: the 100 sampled from this study and the 95 used to test the judges (Section~\ref{sec:grading}). The author is responsible for all of it.
 
 \subsection{Fixed in advance, and changed}
 The statement, the loop, the rule for a gain, the stopping rule and the use of the unseen half were written down on 28 December 2026, before any setup was measured. Later changes were added with a date and a reason. The repository lists them all, and Appendix~\ref{app:changes} gives those that matter for the results. One is a departure from the rule: the author kept thinking for all kinds of question after round~2 (Section~\ref{sec:rounds}).
