@@ -1,0 +1,27 @@
+{
+  "id": "b0-baseline-v3",
+  "stage": "baseline",
+  "change": "b0-baseline-v2 again, from the app with the faster keyword search. Loads the documents itself",
+  "compare_with": "b0-baseline-v3",
+  "port": 28834,
+  "subnet": "10.77.35.0/24",
+  "compose_project": "rag-study-b0-baseline-v3",
+  "answer_instructions": "Answer from the supplied sources. Cite sources as [1], [2]. If the sources do not contain the answer, reply exactly: Not in the sources.",
+  "app_commit": "5464ac6c574e9257131258bc203c3506bc6989cf",
+  "app_has_uncommitted_changes": false,
+  "app_source_sha256": "1c8fe4f01ed06115c88e552cc7d2f6675694776c1f862b168a3afb2ee3c272c7",
+  "app_warnings": [
+    "Sentence Transformers: the generated setup installs this component's declared packages on the destination."
+  ],
+  "generated": true,
+  "bundle_sha256": "cc943b740f99f2888a8a37fd5b5549b40f4c1ab33c608b259709fdabc3dfb56b",
+  "bundle_bytes": 1125609,
+  "python_packages": [
+    "torch==2.9.1",
+    "transformers==4.57.3",
+    "huggingface-hub==0.36.2",
+    "sentence-transformers>=5,<6"
+  ],
+  "system_packages": [],
+  "credential_variables": []
+}

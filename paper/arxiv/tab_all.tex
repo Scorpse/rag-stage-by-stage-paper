@@ -1,0 +1,41 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Chained & $p$ & Lookup & $p$ & Absent & $p$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Round 1: ranking}} \\
+\quad BGE reranker & $+$7.5 ($+$2.0 to $+$13.0) & 0.053 & $+$1.7 ($-$4.2 to $+$7.5) & 1.000 & $-$1.7 ($-$13.8 to $+$8.6) & 1.000 \\
+\quad Granite reranker & $+$6.5 ($+$1.0 to $+$12.0) & 0.081 & $+$3.3 ($-$1.7 to $+$8.3) & 1.000 & $-$13.8 ($-$24.1 to $-$3.5) & 0.032 \\
+\quad Twice the passages & $+$5.5 ($+$1.0 to $+$10.0) & 0.081 & $+$2.5 ($-$1.7 to $+$6.7) & 1.000 & $-$6.9 ($-$15.5 to 0.0) & 0.393 \\
+\quad SPLADE for BM25\textsuperscript{e} & $+$2.5 ($-$3.0 to $+$8.0) & 0.442 & $-$3.3 ($-$9.2 to $+$2.5) & 1.000 & $-$1.7 ($-$13.8 to $+$10.3) & 1.000 \\
+\multicolumn{7}{l}{\textit{Round 2: finding}} \\
+\quad Second search & $-$0.5 ($-$5.5 to $+$4.5) & 1.000 & $-$4.2 ($-$10.0 to $+$0.8) & 0.335 & $+$3.5 ($-$5.2 to $+$12.1) & 0.551 \\
+\quad Three rounds of search & $+$3.5 ($-$1.0 to $+$8.0) & 0.510 & 0.0 ($-$4.2 to $+$4.2) & 1.000 & $-$5.2 ($-$12.1 to 0.0) & 0.176 \\
+\quad Agent & $-$7.0 ($-$13.5 to $-$0.5) & 0.145 & $-$32.5 ($-$40.8 to $-$24.2) & $<$0.001 & $-$37.9 ($-$51.7 to $-$24.1) & $<$0.001 \\
+\quad \textbf{Thinking\textsuperscript{e}} & $-$1.0 ($-$6.5 to $+$4.5) & 1.000 & $-$4.2 ($-$8.3 to $-$0.8) & 0.044 & $+$15.5 ($+$5.2 to $+$25.9) & 0.010 \\
+\multicolumn{7}{l}{\textit{Round 3: ranking}} \\
+\quad \textbf{Granite reranker} & $+$15.0 ($+$9.5 to $+$20.5) & $<$0.001 & $+$6.7 ($+$1.7 to $+$11.7) & 0.020 & $-$8.6 ($-$17.2 to 0.0) & 0.188 \\
+\quad BGE reranker & $+$14.5 ($+$8.0 to $+$21.0) & $<$0.001 & $+$2.5 ($-$4.2 to $+$9.2) & 1.000 & $-$10.3 ($-$19.0 to $-$3.5) & 0.015 \\
+\quad Twice the passages & $+$17.0 ($+$12.0 to $+$22.5) & $<$0.001 & $+$7.5 ($+$2.5 to $+$13.3) & 0.014 & $-$1.7 ($-$8.6 to $+$3.5) & 0.882 \\
+\quad SPLADE for BM25\textsuperscript{e} & $+$4.5 ($-$1.0 to $+$10.5) & 0.148 & $+$0.8 ($-$5.0 to $+$6.7) & 1.000 & $-$3.5 ($-$10.3 to $+$3.5) & 0.882 \\
+\multicolumn{7}{l}{\textit{Round 4: finding}} \\
+\quad Second search & $+$0.5 ($-$5.5 to $+$6.5) & 0.922 & 0.0 ($-$3.3 to $+$3.3) & 1.000 & $-$3.5 ($-$8.6 to 0.0) & 0.806 \\
+\quad Three rounds of search & $+$5.0 ($+$0.5 to $+$10.0) & 0.126 & $-$0.8 ($-$4.2 to $+$2.5) & 1.000 & $-$1.7 ($-$8.6 to $+$3.5) & 1.000 \\
+\quad Twice the passages\textsuperscript{e} & $+$5.0 ($+$0.5 to $+$9.5) & 0.126 & $+$1.7 ($-$1.7 to $+$5.0) & 1.000 & $+$1.7 (0.0 to $+$5.2) & 1.000 \\
+\multicolumn{7}{l}{\textit{Round 5: answering}} \\
+\quad \textbf{Corrective RAG} & $+$14.0 ($+$8.5 to $+$19.5) & $<$0.001 & $+$0.8 (0.0 to $+$2.5) & 1.000 & $+$3.5 ($-$5.2 to $+$12.1) & 1.000 \\
+\quad Self-RAG & $-$23.0 ($-$29.5 to $-$16.5) & $<$0.001 & 0.0 ($-$5.0 to $+$5.0) & 1.000 & $-$1.7 ($-$8.6 to $+$5.2) & 1.000 \\
+\quad SPLADE for BM25\textsuperscript{e} & $-$0.5 ($-$4.5 to $+$3.5) & 0.895 & $+$1.7 ($-$1.7 to $+$5.0) & 1.000 & $-$1.7 ($-$6.9 to $+$3.5) & 1.000 \\
+\multicolumn{7}{l}{\textit{Round 6: ranking}} \\
+\quad BGE reranker & $+$1.0 ($-$5.0 to $+$7.0) & 0.922 & $-$5.0 ($-$10.0 to 0.0) & 0.205 & $-$1.7 ($-$8.6 to $+$5.2) & 1.000 \\
+\quad Twice the passages & $+$6.0 ($+$0.5 to $+$11.5) & 0.115 & $+$2.5 ($-$0.8 to $+$6.7) & 0.483 & $-$1.7 ($-$5.2 to 0.0) & 1.000 \\
+\quad SPLADE for BM25\textsuperscript{e} & $+$2.0 ($-$2.5 to $+$6.5) & 0.922 & $+$0.8 ($-$1.7 to $+$3.3) & 0.791 & $-$5.2 ($-$13.8 to $+$1.7) & 0.711 \\
+\multicolumn{7}{l}{\textit{The app's setups, each against the one it builds on (the two ranking methods corrected together)}} \\
+\quad Thinking & $+$1.0 ($-$4.0 to $+$6.0) & 0.762 & 0.0 ($-$3.3 to $+$3.3) & 1.000 & $+$3.5 ($-$3.5 to $+$10.3) & 0.447 \\
+\quad Granite reranker & $+$9.0 ($+$2.5 to $+$15.5) & 0.009 & $+$5.0 (0.0 to $+$10.8) & 0.095 & $-$3.5 ($-$8.6 to 0.0) & 0.523 \\
+\quad Twice the passages & $+$9.0 ($+$4.5 to $+$13.5) & $<$0.001 & $+$6.7 ($+$1.7 to $+$12.5) & 0.042 & $-$3.5 ($-$8.6 to 0.0) & 0.523 \\
+\quad Twice the passages on Granite & $+$6.5 ($+$0.5 to $+$13.0) & 0.044 & 0.0 ($-$3.3 to $+$3.3) & 1.000 & 0.0 ($-$5.2 to $+$5.2) & 1.000 \\
+\quad Corrective RAG on Granite & $+$11.0 ($+$5.0 to $+$17.0) & $<$0.001 & $+$2.5 (0.0 to $+$5.8) & 0.093 & $-$1.7 ($-$5.2 to 0.0) & 0.717 \\
+\multicolumn{7}{l}{\textit{The app without thinking, against its starting stack}} \\
+\quad Granite reranker & $+$5.5 (0.0 to $+$11.0) & 0.062 & $+$4.2 ($-$0.8 to $+$9.2) & 0.123 & $-$8.6 ($-$17.2 to 0.0) & 0.061 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{microtype,booktabs,tabularx,array,graphicx,amsmath,enumitem,xcolor,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?},pdfauthor={Adrian Teodorescu}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\ci}[3]{#1 points (#2 to #3)}
+
+\title{RAG Stage by Stage:\\Does Counting Lost Answers Show What to Fix?}
+\author{Adrian Teodorescu\\Independent researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A retrieval-augmented generation (RAG) system can lose the right answer at several stages, and teams often replace the part that is easiest to replace. We test a different guide: give every wrong answer one cause, work on the stage that causes the most, keep only what gains, and count again. We start from a common open-weight stack over 4,408 whole Wikipedia articles and ask lookups, questions that chain two to four articles, and questions the collection should not be able to answer. Rules for a gain, for stopping and for the final test were fixed before the first measurement. Six rounds compared 21 changes. In only two rounds did the stage with the most losses give a kept gain, so the count did not reliably name the stage to fix. It did show how much could be won. Better ranking passed our rule only after the generator was allowed to think, although it had already brought more evidence to the model before. A prompted form of corrective RAG gained most, and a prompted form of Self-RAG, which judges passages one by one, lost most. On 378 unseen questions the final system gained 17.5 percentage points on chained questions (95\% interval 11.0 to 24.0) and 14.2 on lookups, at seven times the time per question. It also answered more questions it should have declined, so by our own rule the climb is not confirmed. An audit made afterwards found that most of this harm was correct answers that the question set takes to be missing.
+\end{abstract}
+
+\section{Introduction}
+Retrieval-augmented generation \citep{lewis2020rag} answers questions from a collection of documents. Such a system can lose the right answer in several places. The passage may never be found. It may be found and ranked too low to reach the model. It may reach the model and be misread, or the model may decline although the answer is in front of it \citep{barnett2024seven}. The reader of a wrong answer sees none of this. It is then tempting to replace the part that is easiest to replace, such as the embedding model or the reranker, and hope.
+
+This study asks whether counting where the answers are lost is a better guide. It starts from one common stack, gives every wrong answer one cause, and works on the stage that caused the most. What gains is kept, and the count starts again from the improved stack (Figure~\ref{fig:loop}). In every round, one change at another stage is tried as well, so that the guide itself is tested.
+
+\paragraph{Statement to test.} Most wrong answers are lost at one stage, and that stage differs by kind of question. Improving that stage gains clearly more right answers than a stronger part anywhere else. If a change elsewhere gains as much, the statement is wrong.
+
+\paragraph{Research questions.}
+\begin{enumerate}[label=\textbf{RQ\arabic*}]
+\item At which stage does a common stack lose its answers, for lookups, for chained questions and for questions the collection cannot answer?
+\item Does the stage with the most losses gain the most when it is improved?
+\item Which methods gain right answers in the whole system, and at what cost in time?
+\item Do the gains hold on questions that played no part in choosing the methods?
+\end{enumerate}
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A procedure for improving a RAG stack in rounds, with a cause for every lost answer, a paired and corrected rule for a gain, and a control change at another stage in each round.
+\item Its results on one collection: 21 comparisons in six rounds with one program, five repeated comparisons with installable systems, and one final test on unseen questions. Methods that gained nothing are reported like the others.
+\item Evidence against our own statement: the count shows how much can be won, but it named the stage that then gained in only two rounds of six.
+\item An audit of questions that were meant to have no answer. It shows how such questions can punish better search.
+\end{itemize}
+
+All systems and judges run on one workstation with openly available models. The aim is a way to decide what to change next, not a ranking of models.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]},
+ box/.style={draw=black!45,rounded corners=2pt,align=center,minimum height=9mm,inner xsep=5pt,fill=black!3},
+ loss/.style={align=center,font=\footnotesize,text=black!70}]
+\node[box] (doc) {Documents};
+\node[box,right=6mm of doc] (cut) {Cut and\\embed};
+\node[box,right=6mm of cut] (find) {Search};
+\node[box,right=6mm of find] (rank) {Rank and\\select};
+\node[box,right=6mm of rank] (gen) {Generate};
+\node[box,right=6mm of gen] (ans) {Answer or\\decline};
+\foreach \a/\b in {doc/cut,cut/find,find/rank,rank/gen,gen/ans} \draw[->] (\a)--(\b);
+\node[loss,below=5mm of find] (l1) {not found};
+\node[loss,below=5mm of rank] (l2) {ranked\\too low};
+\node[loss,below=5mm of gen] (l3) {wrong, or\\declined};
+\foreach \a/\b in {find/l1,rank/l2,gen/l3} \draw[->,black!50,dashed] (\a)--(\b);
+\node[box,below=21mm of doc.south west,anchor=north west] (count) {Count the\\causes};
+\node[box,right=12mm of count] (try) {Try two or three methods at the\\largest, and one change elsewhere};
+\node[box,right=12mm of try] (keep) {Keep what\\passes the rule};
+\draw[->] (count)--(try); \draw[->] (try)--(keep);
+\draw[->] (keep.south) -- ++(0,-5mm) -| node[pos=.25,below,font=\footnotesize] {next round, from the improved stack} (count.south);
+\end{tikzpicture}
+\caption{The stages of the system with the causes of a lost answer (top), and the loop that improves it (bottom).}
+\label{fig:loop}
+\end{figure}
+
+\section{Related work}
+\paragraph{Studies of whole pipelines.} LASAGNA \citep{levy2026lasagna} is the closest in scale. It covers 450 configurations over eight benchmarks and declares its hypotheses in advance. The three strongest single retrieval gains predicted 47\% together and delivered 17\%, and rankings changed with the size of the collection. Its authors conclude that parts must be tested inside complete pipelines. We follow that: every method here is measured by the answers of the whole system. Earlier studies of best practice search for strong configurations stage by stage \citep{wang2024best} or examine a range of factors \citep{li2025best}, and RAGGED \citep{hsia2024ragged} shows that readers react differently to more passages. XRAG \citep{zhang2024xrag} and SciRet \citep{apurba2026sciret} compare parts within each phase and across collection sizes. A causal model fitted to 315 configurations on one medical benchmark \citep{stobieniecka2026causal} attributes the largest estimated gains to the language model, then to chunking and retrieval, and little to the choice of reranker. RAGPerf \citep{li2026ragperf} and RAGMark \citep{feric2026ragmark} concentrate on speed, memory and energy.
+
+\paragraph{Automatic search.} AutoRAG \citep{kim2024autorag} selects modules automatically, and RAISE \citep{chen2026raise} compares 13 search algorithms on seven data sets under equal budgets. No algorithm wins everywhere. Greedy search and coordinate descent, which change one part at a time, are among its methods, so improving a stack step by step is not new. The difference lies in what chooses the step. Those methods try options and follow the score. We choose the stage from the causes of the wrong answers, and test whether that choice was right.
+
+\paragraph{Locating failures.} \citet{barnett2024seven} name seven points at which a RAG system fails. CoFE-RAG \citep{liu2024cofe} argues, as we do, that a score at the end hides where the problem lies, and evaluates each stage with annotated keywords. RAGExplorer \citep{tian2026ragexplorer} gives each failure one cause in a fixed order and lets a user compare configurations. It is a tool for looking, while we test whether acting on the causes pays. Work on multi-hop questions \citep{wei2026beyond} shows why one round is not enough. When a better-guided search recovered missing evidence, wrong answers that lacked a passage fell from 382 to 234 of 1,000 questions, yet premature answers and refusals rose. The bottleneck had moved. That is the reason for counting again after every change. The same work separates a passage the search cannot reach from one it was never asked for. Our counts cannot make that distinction.
+
+\paragraph{Loops and checks.} Interleaved retrieval \citep{trivedi2023ircot}, agents that act and observe \citep{yao2023react}, corrective RAG \citep{yan2024crag}, Self-RAG \citep{asai2024selfrag} and Adaptive-RAG \citep{jeong2024adaptive} let the system search again or judge its evidence. We test prompted forms of several of them as candidate repairs, not the original trained systems (Section~\ref{sec:programs}).
+
+\paragraph{What a benchmark can show.} An audit of five question sets \citep{kumar2026audit} holds the reader fixed and varies only its evidence. On three sets, including Natural Questions, the strongest pipeline improved on plain dense retrieval by at most 3.5 F1 points. We therefore report lookups apart from chained questions and place two limits, no documents and the right documents, beside the results. EnterpriseRAG-Bench \citep{sun2026enterprise} includes questions whose information is missing and treats its reference labels as open to revision. Our audit in Section~\ref{sec:audit} supports that view.
+
+\paragraph{What this study adds.} We know of no study that combines four things, although our search of the literature was not exhaustive. The stage to improve is chosen by counted causes, and each choice is tested against a change elsewhere. The count is repeated after each improvement. Half of the questions stay unseen until the end. And questions the collection cannot answer are counted beside the others, so that a gain in answers cannot hide more wrong ones.
+
+\section{Documents and questions}
+\label{sec:data}
+\subsection{Collection}
+The collection holds 4,408 whole English Wikipedia articles, 15.9 million words. Of these, 2,480 belong to the questions of FRAMES \citep{krishna2025frames}, in a public text copy, and 1,928 to the development part of Natural Questions \citep{kwiatkowski2019nq}. Whole articles matter because cutting them into passages is one of the stages of the system. The text copy of the FRAMES articles contains no tables, so questions that the set marks as needing a table were left out.
+
+\subsection{Three kinds of question}
+We ask three kinds of question, because each can fail in its own way (Table~\ref{tab:questions}). Lookups need one passage. Chained questions need several, and the second is often found only through the first. Absent questions test whether the system declines instead of inventing an answer.
+
+\begin{table}[ht]
+\centering\small
+\caption{The three kinds of question, from candidates to the final set.}
+\label{tab:questions}
+\begin{tabularx}{\textwidth}{@{}llYrrr@{}}
+\toprule
+Kind & Source & What it tests & Candidates & Final set & In each half \\
+\midrule
+Lookup & Natural Questions & One fact in one article. At least three of five annotators marked a short answer & 436 & 268 & 120 \\
+Chained & FRAMES & Facts from two to four articles have to be joined & 507 & 432 & 200 \\
+Absent & Natural Questions & The question's own article was kept out of the collection, so the system should decline & 170 & 117 & 58 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cleaning}
+\label{sec:cleaning}
+Well-known question sets contain questions that cannot be scored fairly in a shared collection. We checked them before any setup was measured. The reading was done by a language model used as an assistant (Section~\ref{sec:assist}). No second reader repeated it.
+
+\textbf{Lookups.} 370 of the 436 were read beside their source passage, and 96 were left out: 62 because the expected answer was wrong or incomplete, 27 because it depends on the date, 6 because the question was unclear, and 1 duplicate. \textbf{Absent questions.} 30 of 170 were left out: 28 because another article answers them, and 2 because this was unclear.
+
+\textbf{All 921 remaining candidates} were then answered by three open-weight models of different families, without documents and with the right documents in front of them. A question that none gets right even then may be broken, and an absent question that a model answers correctly may have an answer in the collection after all. The flagged questions were read against the article texts. Of 166 flagged chained questions, 71 were left out: for 53 a needed fact stood in a table, box or picture that the texts lack, for 6 the expected answer disagrees with the articles, and 12 can fairly be read in more than one way. The other 95 are hard, not faulty, and stay in. Of 31 flagged absent questions 18 were left out, and of 10 flagged lookups 6. In a random sample of 40 chained questions that were not flagged, one was faulty, so the unread rest may hold a few more. After the judge was changed (Section~\ref{sec:grading}), a second pass flagged 15 more questions, of which 8 were left out.
+
+Every question left out is listed with its reason in the repository.
+
+\subsection{Two halves}
+The final set was split at random within each kind into a working half and an unseen half (Table~\ref{tab:questions}). All choices are made on the working half. The question check ran on both halves, before they were split. No setup saw the unseen half before the final test.
+
+\section{Method}
+\subsection{The loop}
+\begin{enumerate}
+\item Run the current stack on the working half.
+\item Give every wrong answer one cause.
+\item Try two or three methods at the stage that lost the most, and one change at another stage.
+\item Keep a method only if it passes the rule in Section~\ref{sec:rule}.
+\item Count again from the improved stack.
+\end{enumerate}
+A stage whose methods were all tried on the same stack is passed over for the next largest. The loop stops after two rounds in a row without a gain, after six rounds, or when the budget of graphics card hours is spent.
+
+\subsection{Causes}
+\label{sec:causes}
+Each question that was not answered correctly gets the first cause in Table~\ref{tab:causes} that applies. For lookups, evidence is the marked passage. For chained questions only the needed articles are known, so evidence counts as present when a passage of each needed article is there. This is generous, because the passage may come from the wrong part of the article. Some answers counted against the generator will really be failures of retrieval.
+
+\begin{table}[ht]
+\centering\small
+\caption{Causes of a lost answer, in the order in which they are checked.}
+\label{tab:causes}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\toprule
+Cause & Meaning & Stage it points to \\
+\midrule
+Failed or cut & The request ended in an error, or the length limit stopped the reply & None, counted apart \\
+Answered, should decline & The collection was meant to hold no answer & Answering \\
+Not found & Needed evidence is missing from the search candidates & Finding \\
+Ranked too low & It was among the candidates but did not reach the model & Ranking \\
+Declined with the evidence there & The model had everything and refused & Answering \\
+Wrong with the evidence there & The model had everything and erred & Answering \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When a gain is real}
+\label{sec:rule}
+A method is compared with the current stack question by question. We resample the questions 10,000 times \citep{efron1993bootstrap} and take the 95\% percentile interval of the paired difference in right answers. The two-sided $p$ value is twice the smaller share of resampled differences on either side of zero. It is corrected with Holm's method \citep{holm1979} over the methods of a round, for each kind of question. A gain must stay clear after this correction. In a tie the faster method stays. A method that helps one kind of question and clearly harms another is kept only for the kind it helps.
+
+Intervals in this paper are the plain 95\% intervals, and $p$ values are corrected unless we say otherwise.
+
+\subsection{Limits beside the results}
+\label{sec:limits}
+\textbf{No documents:} the same model answers from memory, which shows what it knew already. \textbf{The right documents:} the model gets the best passages of each needed article, up to 4,000 tokens. This estimates how much perfect retrieval could gain.
+
+\subsection{Grading}
+\label{sec:grading}
+An answer to a lookup or chained question counts as right only if a model that acts as judge calls it right, as opposed to partly right or wrong. Using a model as judge is common and has known weaknesses \citep{zheng2023judge}. The judge sees the question, the expected answer and the answer. It is not told which setup wrote it, and the order is shuffled. An absent question counts as right when the system declines. Refusals are recognised by a fixed sentence that every setup is told to use, and by common wordings of not knowing in short replies.
+
+Three open-weight models were tested as judges on 235 answers before any setup was measured (Table~\ref{tab:judges}). They had to agree on right or not right. Qwen3 14B, our first choice, called many correct short answers only partly right. Gemma~4 and gpt-oss are too close to call. We chose Gemma~4 because it is faster and does not write the answers of the setups. Its errors lean towards leniency: 12 too lenient and 5 too strict.
+
+\begin{table}[ht]
+\centering\small
+\caption{Agreement of three candidate judges with 235 grades.}
+\label{tab:judges}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Judge & Of 140, assistant model & Of 95, author & Together \\
+\midrule
+Gemma 4 12B \citep{gemma2026gemma4} & 134 & 84 & 218 (93\%) \\
+gpt-oss 20B \citep{openai2025gptoss} & 131 & 85 & 216 (92\%) \\
+Qwen3 14B \citep{qwen2025qwen3} & 116 & 83 & 199 (85\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The author then graded 100 answers from this study without seeing the judge's verdict or which setup wrote them. They were drawn at random from the 717 distinct answers of the app's starting and final systems to lookups and chained questions, declined ones not included: 60 of the 644 that the judge called right and 40 of the 73 that it did not. The author agreed with all 60, and with 33 of the other 40. Four of those the author called right, and three could not be decided and are left out. Weighted back to all 717 answers, the agreement is 98.9\% (95\% bootstrap interval 97.8 to 99.7). The interval is too narrow, because a sample without any error cannot show how rare errors are: with 60 of 60, up to 6\% of the answers called right could still be wrong.
+
+All four answers that the judge undervalued come from the starting system, so its errors may flatter the gain. They cannot explain it. If the four count as right, the main result (Section~\ref{sec:unseen}) falls from 17.5 to 17.0 points on chained questions and from 14.2 to 12.5 on lookups. Even if every answer of the starting system that the judge did not accept were right, and none of the final system's, the gains would be 9.0 points (2.0 to 16.0) and 10.8 (3.3 to 18.3). These two checks were added after the grades were seen.
+
+\subsection{Use of a language model as an assistant}
+\label{sec:assist}
+Claude Opus 5.6 (Anthropic) was used as an assistant to read the questions, their sources and part of the answers used to test the judges, and to help write the code, search the literature and draft this text; the author is responsible for all of it.
+
+\subsection{Fixed in advance, and changed}
+The statement, the loop, the rule for a gain, the stopping rule and the use of the unseen half were written down on 28 December 2026, before any setup was measured. Later changes were added with a date and a reason. The repository lists them all, and Appendix~\ref{app:changes} gives those that matter for the results. One is a departure from the rule: the author kept thinking for all kinds of question after round~2 (Section~\ref{sec:rounds}).
+
+\section{Systems}
+\subsection{The starting stack}
+The starting stack uses common, openly available parts (Table~\ref{tab:stack}). It joins vector search with keyword search, because the two fail differently, and has no reranker.
+
+\begin{table}[ht]
+\centering\small
+\caption{The starting stack in the two programs.}
+\label{tab:stack}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Stage & App (installable systems) & Script \\
+\midrule
+Cutting & Recursive, about 1,200 characters; 115,503 passages & Recursive, up to 300 tokens; 90,667 passages \\
+Embedding & \multicolumn{2}{l}{Qwen3-Embedding-0.6B \citep{zhang2025qwenembed}} \\
+Search & \multicolumn{2}{l}{Vectors and BM25 \citep{robertson2009bm25}, joined by reciprocal rank fusion \citep{cormack2009rrf}} \\
+Reranking & \multicolumn{2}{l}{None} \\
+Passages to the model & Five, each with its article's title & As many as fit in 1,500 tokens, no titles \\
+Generator & \multicolumn{2}{l}{Qwen3 14B \citep{qwen2025qwen3}, 4-bit (Q4\_K\_M), temperature 0, thinking off} \\
+Server & Ollama 0.40.26 & Ollama 0.40.16 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Two programs}
+\label{sec:programs}
+The installable systems are generated by a design app that the author develops. It takes the choice for each stage and produces a system that can be installed. Changes made by hand to the generated systems are few and listed with each setup, such as access to the graphics card. A separate \emph{script} measures what is not a system, such as the two limits, and runs the six rounds. The app then repeats the starting stack and the steps that gained in the script, and its results decide.
+
+The two programs share their design, but differ in cutting, prompt, seed, length limit and titles. In both, passages are embedded, searched and reranked without the title of their article. The app then shows the title to the model with each passage, and the script does not. A passage from the middle of a long article often does not say what it is about, which may make chained questions harder in the script. A setup is therefore only ever compared with another from the same program.
+
+\subsection{Methods tried}
+\begin{itemize}
+\item \textbf{Ranking.} Two cross-encoder rerankers, BGE reranker v2 m3 \citep{chen2024bgem3} and Granite reranker R2 \citep{awasthy2025granite}, reorder 50 candidates (40 in the app). \emph{Twice the passages} hands the model twice as much text.
+\item \textbf{Finding.} A \emph{second search} uses the question together with the start of the two best passages, within the same budget of text. \emph{Three rounds} search with the question and the last draft of the answer. An \emph{agent} \citep{yao2023react} decides itself when and what to search. \emph{SPLADE} \citep{formal2021splade}, here the public model Splade\_PP\_en\_v1, replaces BM25.
+\item \textbf{Answering.} \emph{Thinking} lets the generator reason before it answers. \emph{Corrective RAG} and \emph{Self-RAG} check before they answer.
+\end{itemize}
+
+Corrective RAG and Self-RAG are imitated with prompts (Appendix~\ref{app:prompts}). The original corrective RAG \citep{yan2024crag} has a trained evaluator that rates each document and corrects with a web search. The imitation judges all passages together. If something is missing, it searches the same collection again with a reworded query, judges once more, and declines if nothing helps. The original Self-RAG \citep{asai2024selfrag} trains the generator to write its own judgements. The imitation asks for each passage whether it helps, drops the others, answers from what is left, and checks the answer against it. Our results for the imitations say nothing about the originals.
+
+\subsection{Hardware, records and cost}
+Everything ran on one workstation with an NVIDIA RTX 3090 (24\,GB), an AMD Threadripper 3975WX and 128\,GB of memory. The machine also serves other work, so each run records what else was on the card. Each run stores its configuration, model digests, library versions, seeds, times, retrieved passages and raw replies when it happens. Embedding the script's passages took 18 minutes. Every change of cutting or embedding pays that again, while a new reranker or loop does not. The study's budget was 50 hours of graphics card time, raised twice from the planned 30.
+
+\section{Results on the working half}
+\label{sec:results}
+\subsection{Where the starting stack loses its answers (RQ1)}
+\begin{table}[ht]
+\centering\small
+\caption{The starting stack between its two limits, and the causes of its lost answers. Script, working half.}
+\label{tab:start}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Lookup (120) & Chained (200) & Absent (58) \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Right answers}}\\
+No documents & 66 & 24 & 9 \\
+Starting stack & 108 & 48 & 48 \\
+The right documents & 116 & 113 & not asked \\
+The right documents, with thinking & 116 & 140 & not asked \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Causes of lost answers, starting stack}}\\
+Not found & 4 & 50 & \\
+Ranked too low & 7 & 70 & \\
+Wrong with the evidence there & 0 & 21 & \\
+Declined with the evidence there & 1 & 11 & \\
+Answered, should decline & & & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lookups had little left to win: the right documents gain \ci{6.7}{1.7}{11.7} over the starting stack. On chained questions they gain \ci{32.5}{25.0}{40.0} (Table~\ref{tab:start}). Ranking was the largest cause for chained questions, with 70 of 152 lost answers, but that is less than half. Even with the right documents, 87 of the 200 chained questions were not answered correctly, and no change to the search alone is likely to fix those.
+
+\subsection{Six rounds (RQ2, RQ3)}
+\label{sec:rounds}
+\begin{table}[t]
+\centering\small
+\caption{Every stack and change of the six rounds. Script, working half. ``Evidence'' counts chained questions for which all needed evidence reached the model. ``Not right'' counts answers that were given and are wrong or only partly right, over all 378 questions. Changes elsewhere are marked \textsuperscript{e}, and kept ones are bold. Differences and intervals are in Figure~\ref{fig:forest} and Table~\ref{tab:all}.}
+\label{tab:rounds}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Lookup & Chained & Absent & Evidence & Not right & Seconds \\
+ & (120) & (200) & (58) & (200) & (378) & a question \\
+\midrule
+\textit{Starting stack} & 108 & 48 & 48 & 58 & 91 & 1.1 \\
+\quad 1 BGE reranker & 110 & 63 & 47 & 92 & 108 & 1.3 \\
+\quad 1 Granite reranker & 112 & 61 & 40 & 91 & 107 & 1.2 \\
+\quad 1 Twice the passages & 111 & 59 & 44 & 94 & 99 & 1.9 \\
+\quad 1 SPLADE for BM25\textsuperscript{e} & 104 & 53 & 47 & 58 & 95 & 1.2 \\
+\quad 2 Second search & 103 & 47 & 50 & 45 & 73 & 1.0 \\
+\quad 2 Three rounds of search & 108 & 55 & 45 & 76 & 98 & 1.9 \\
+\quad 2 Agent & 69 & 34 & 26 & 27 & 109 & 1.0 \\
+\quad 2 \textbf{Thinking}\textsuperscript{e} & 103 & 46 & 57 & 58 & 28 & 10.4 \\
+\midrule
+\textit{With thinking} & 103 & 46 & 57 & 58 & 28 & 10.4 \\
+\quad 3 \textbf{Granite reranker} & 111 & 76 & 52 & 91 & 34 & 9.8 \\
+\quad 3 BGE reranker & 106 & 75 & 51 & 92 & 34 & 10.5 \\
+\quad 3 Twice the passages & 112 & 80 & 56 & 94 & 22 & 11.7 \\
+\quad 3 SPLADE for BM25\textsuperscript{e} & 104 & 55 & 55 & 58 & 28 & 10.5 \\
+\midrule
+\textit{With thinking and Granite} & 111 & 76 & 52 & 91 & 34 & 9.8 \\
+\quad 4 Second search & 111 & 77 & 50 & 91 & 31 & 9.8 \\
+\quad 4 Three rounds of search & 110 & 86 & 51 & 104 & 33 & 29.2 \\
+\quad 4 Twice the passages\textsuperscript{e} & 113 & 86 & 53 & 119 & 33 & 12.2 \\
+\quad 5 \textbf{Corrective RAG} & 112 & 104 & 54 & 105 & 32 & 11.2 \\
+\quad 5 Self-RAG & 111 & 30 & 51 & 115\textsuperscript{f} & 20 & 21.7 \\
+\quad 5 SPLADE for BM25\textsuperscript{e} & 113 & 75 & 51 & 87 & 28 & 10.0 \\
+\midrule
+\textit{With thinking, Granite, corrective RAG} & 112 & 104 & 54 & 105 & 32 & 11.2 \\
+\quad 6 BGE instead of Granite & 106 & 106 & 53 & 114 & 38 & 12.2 \\
+\quad 6 Twice the passages & 115 & 116 & 53 & 134 & 40 & 15.7 \\
+\quad 6 SPLADE for BM25\textsuperscript{e} & 113 & 108 & 51 & 105 & 33 & 11.3 \\
+\bottomrule
+\multicolumn{7}{@{}l}{\footnotesize \textsuperscript{f} Found by the search; the check then drops passages.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.93\textwidth]{fig_forest.pdf}
+\caption{Difference in right answers to chained questions between each method and the stack it was tried on, working half. Intervals are not corrected; the decision uses corrected $p$ values and all three kinds of question (Table~\ref{tab:all}).}
+\label{fig:forest}
+\end{figure}
+
+\paragraph{Round 1, ranking: nothing kept.} ``Ranked too low'' was the largest cause. All three methods brought the needed evidence to the model for 33 to 36 more chained questions, but only 11 to 15 more were answered right. The BGE reranker came closest ($+7.5$ points, 2.0 to 13.0, $p=0.053$). With the Granite reranker the model declined fewer absent questions (40 instead of 48, $p=0.032$). Both rerankers also raised the number of answers that were not right, from 91 to 108 and 107.
+
+\paragraph{Round 2, finding: thinking kept.} No way of searching again gained. The agent lost clearly on lookups and absent questions. It answered 94 of 120 lookups and 40 of 58 absent questions without searching at all, although it was told to use only what the search returns. This says more about this model with this prompt than about agents that search. The change elsewhere, thinking, left chained questions level, helped absent questions ($+15.5$ points, 5.2 to 25.9) and cost some lookups ($-4.2$ points, $-8.3$ to $-0.8$). It cut the answers that were not right from 91 to 28, mostly because the model declined more often, and took about ten times as long. The rule would have kept thinking only for absent questions. A system cannot know beforehand that a question has no answer in the collection, so the author decided to keep it for all.
+
+\paragraph{Round 3, ranking again: Granite kept.} The same ranking methods that had failed in round~1 now gained 14.5 to 17.0 points on chained questions, each with $p<0.001$. BGE harmed absent questions clearly. Granite and twice the passages both passed, their difference was not clear, and the rule keeps the faster one, Granite.
+
+\paragraph{Round 4, finding: nothing kept.} The three stages now lost about the same: finding 52 answers, answering 44 and ranking 43. Three rounds of search and twice the passages each gained 5.0 points on chained questions ($p=0.13$). The second search changed little, although it did find things: it completed the evidence for 13 chained questions and lost a needed article for 13 others, because the two searches share one budget. A second search with a budget of its own was not tried.
+
+\paragraph{Round 5, answering: corrective RAG kept.} It gained \ci{14.0}{8.5}{19.5} on chained questions for 1.4 seconds more per question: 33 answers became right and 5 were lost. All 38 are questions that it searched a second time. More text or more searches alone do not explain this, because the two methods of round~4 reached 86 right chained answers on the same stack and corrective RAG 104. The Self-RAG imitation lost \ci{23.0}{16.5}{29.5}. It declined 163 chained questions. For 113 of those, all the evidence was among the passages it had found. Its check reads each passage alone, and a passage that holds one link of a chain can look useless alone. The check in corrective RAG reads them together.
+
+\paragraph{Round 6, ranking: nothing kept.} Twice the passages came closest once more ($+6.0$ points, 0.5 to 11.5, $p=0.115$). This was the last round allowed. SPLADE, tried four times as the change elsewhere, never showed a clear difference on any kind of question.
+
+\paragraph{The whole climb.} The script's final stack answers 270 of the 378 questions right, against 204 at the start. The gain on chained questions is \ci{28.0}{20.5}{35.5}. These are the questions the methods were chosen on, so the number is likely too high.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.95\textwidth]{fig_causes.pdf}
+\caption{What happened to the 200 chained questions of the working half, for the stacks along the climb. The two programs are not comparable with each other. Segments under 7 carry no number.}
+\label{fig:causes}
+\end{figure}
+
+\subsection{The app repeats the steps}
+\label{sec:app}
+\begin{table}[ht]
+\centering\small
+\caption{The app's systems on the working half.}
+\label{tab:app}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Lookup & Chained & Absent & Evidence & Not right & Seconds \\
+ & (120) & (200) & (58) & (200) & (378) & a question \\
+\midrule
+Starting stack & 106 & 43 & 54 & 65 & 20 & 1.9 \\
+Thinking & 106 & 45 & 56 & 65 & 16 & 8.9 \\
+Granite, no thinking & 111 & 54 & 49 & 82 & 30 & 2.3 \\
+Thinking, Granite & 112 & 63 & 54 & 82 & 15 & 10.8 \\
+Thinking, twice the passages & 114 & 63 & 54 & 92 & 16 & 11.3 \\
+Thinking, Granite, twice the passages & 112 & 76 & 54 & 103 & 19 & 11.4 \\
+Thinking, Granite, corrective RAG & 115 & 85 & 53 & 109\textsuperscript{f} & 23 & 13.3 \\
+\bottomrule
+\multicolumn{7}{@{}l}{\footnotesize \textsuperscript{f} Found over both searches.}
+\end{tabular}
+\end{table}
+
+The app confirmed better ranking: Granite and twice the passages each gained 9.0 points on chained questions ($p=0.009$ and $p<0.001$). It confirmed corrective RAG ($+11.0$ points, 5.0 to 17.0). It did not confirm thinking alone, which changed nothing clear and took 8.9 seconds instead of 1.9 (Table~\ref{tab:app}). The app's starting stack already declined more and gave only 20 answers that were not right, where the script's gave 91. Its prompt asks for a refusal twice, which may be the reason. The setup with thinking, Granite and corrective RAG is the app's final system.
+
+One more system tests whether better ranking needs thinking in the app too. Granite without thinking hands over the same passages as Granite with it, for all 378 questions. Against the starting stack it does not pass the rule ($+5.5$ points on chained questions, 0.0 to 11.0, $p=0.062$). Yet thinking on top of Granite shows no clear gain either ($+4.5$ points, $-1.0$ to 10.0). Only the two together gain clearly over the starting stack ($+10.0$ points, 3.5 to 16.5, uncorrected). The app therefore agrees with the script that better ranking alone is not enough to pass, but it does not show that thinking makes the difference.
+
+\section{Results on the unseen half (RQ4)}
+\label{sec:unseen}
+What is compared here was fixed before the unseen half was used: the app's final system against its starting stack, for each kind of question. The climb counts as confirmed if chained questions gain and no kind is clearly harmed. Every setup answered once.
+
+\begin{table}[ht]
+\centering\small
+\caption{Unseen half. Intervals are 95\%. The main comparison is the app's final system against its starting stack.}
+\label{tab:unseen}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Lookup & Chained & Absent & All & Not right & Seconds \\
+ & (120) & (200) & (58) & (378) & (378) & a question \\
+\midrule
+App: starting stack & 91 & 43 & 56 & 190 & 23 & 1.8 \\
+App: thinking & 95 & 46 & 54 & 195 & 16 & 9.8 \\
+App: thinking, Granite & 108 & 65 & 50 & 223 & 21 & 9.9 \\
+App: final, with corrective RAG & 108 & 78 & 52 & 238 & 24 & 12.8 \\
+\midrule
+Script: no documents & 46 & 30 & 11 & 87 & 167 & 0.3 \\
+Script: starting stack & 105 & 58 & 45 & 208 & 91 & 1.0 \\
+Script: thinking & 104 & 63 & 52 & 219 & 28 & 8.9 \\
+Script: thinking, Granite & 111 & 88 & 53 & 252 & 26 & 9.3 \\
+Script: final stack & 107 & 101 & 51 & 259 & 35 & 10.9 \\
+Script: final, twice the passages & 111 & 109 & 52 & 272 & 31 & 13.8 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Final against start, points & Lookup & Chained & Absent \\
+\midrule
+App & $+14.2$ (6.7 to 22.5) & $+17.5$ (11.0 to 24.0) & $-6.9$ ($-13.8$ to $-1.7$) \\
+Script & $+1.7$ ($-5.0$ to 8.3) & $+21.5$ (14.5 to 28.5) & $+10.3$ (0.0 to 22.4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Main result.} The app's final system gains \ci{17.5}{11.0}{24.0} on chained questions: 43 answers become right and 8 are lost. It gains 14.2 points on lookups. On absent questions it loses 6.9 points, because it answers four that the starting stack declined. \textbf{By the rule fixed in advance, the climb is not confirmed}: the gain is there, and so is a clear harm to one kind. The script's final stack meets the same condition (Table~\ref{tab:unseen}).
+
+\paragraph{Steps in between.} These are only described, without a correction. Table~\ref{tab:steps} gives each step against the one before. Better ranking gains clearly on chained questions in both programs. Corrective RAG gains there too, but less than on the working half (6.5 points instead of 11.0 in the app and 14.0 in the script), as can be expected when a method was chosen on the other half. Thinking alone gains no right answers clearly. In the script it helps absent questions, as before. Two steps also harm one kind: Granite answers four absent questions in the app that the stack before declined, two of which have an answer after all (Section~\ref{sec:audit}). Corrective RAG loses four lookups in the script. In all four its first check doubted passages from which the model had answered correctly without the check. In the app the check declined 34 chained questions by itself, and for 18 of them all the evidence had been found.
+
+\paragraph{One comparison named beforehand.} Twice the passages on top of the script's final stack had come close before. On the unseen half it gains \ci{4.0}{$-1.5$}{9.5}, so it stays out.
+
+\begin{table}[ht]
+\centering\small
+\caption{Unseen half: each kept step against the stack before it, in percentage points with uncorrected 95\% intervals.}
+\label{tab:steps}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Lookup & Chained & Absent \\
+\midrule
+\textit{App} \\
+\quad Thinking & $+3.3$ ($-2.5$ to 9.2) & $+1.5$ ($-2.5$ to 6.0) & $-3.5$ ($-8.6$ to 0.0) \\
+\quad Granite reranker & $+10.8$ (4.2 to 17.5) & $+9.5$ (3.5 to 15.5) & $-6.9$ ($-13.8$ to $-1.7$) \\
+\quad Corrective RAG & 0.0 ($-4.2$ to 4.2) & $+6.5$ (1.5 to 11.5) & $+3.5$ ($-3.5$ to 10.3) \\
+\textit{Script} \\
+\quad Thinking & $-0.8$ ($-5.0$ to 3.3) & $+2.5$ ($-3.5$ to 9.0) & $+12.1$ (3.5 to 22.4) \\
+\quad Granite reranker & $+5.8$ (0.8 to 11.7) & $+12.5$ (5.0 to 19.5) & $+1.7$ ($-5.2$ to 10.3) \\
+\quad Corrective RAG & $-3.3$ ($-6.7$ to $-0.8$) & $+6.5$ (1.0 to 11.5) & $-3.5$ ($-10.3$ to 3.5) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An audit of the absent questions}
+\label{sec:audit}
+Three of the four lost answers turned out to be the expected ones, found in other articles. After seeing this, we checked all 116 absent questions of both halves by one rule: is the expected answer stated in any article, about the subject of the question? A program searched all articles for the expected answers and for key words, and the assistant model read the hits. Six questions have an answer in the collection, four in the unseen half and two in the working half. One more is doubtful.
+
+Without the four, the final system declines 51 of 54 absent questions and the starting stack 52 of 54, a difference of $-1.9$ points ($-5.6$ to 0.0), and no harm is clear. The check was decided after the result was seen, and three of the six cases were already known, so the count fixed in advance stays the main result. The audit explains it: most of the harm is better search finding answers that the question set takes to be missing. Without them the harm from Granite in the app is not clear either ($-3.7$ points, $-9.3$ to 0.0). On the working half the audit changes no decision.
+
+\section{Variance}
+\label{sec:variance}
+\begin{itemize}
+\item \textbf{The same setup again.} At temperature 0 the script's starting stack gave 108 right lookups and 48 declined absent questions in all three runs, and 48, 47 and 47 right chained answers. The seed has almost nothing to choose at temperature 0, so this shows only that the server is steady. The app's final system, asked a second time, gave the same text, passages and verdicts for all 378 questions.
+\item \textbf{Sampling.} At temperature 0.7, three runs gave 107, 107 and 106 lookups, 50, 47 and 49 chained answers and 48, 48 and 47 declined questions. Only 213 of the 378 answers have the same text in all three runs, but the totals move by at most three.
+\item \textbf{A new index.} An approximate index can return other passages after it is rebuilt. Two of the app's systems that search in the same way on separately loaded indexes hand over the same five passages for 367 of the 378 working questions and 370 of the unseen ones. On the questions where the passages differ, both systems give the same number of right answers, so no system was asked again on a second index.
+\end{itemize}
+These spreads are small beside the gains that were kept. The uncertainty that matters here is the choice of questions, which the intervals express.
+
+\section{Discussion}
+\paragraph{The statement did not hold as written.} \emph{One stage?} Not for chained questions: ranking was the largest cause at the start, but with less than half of the losses, and after round~3 the three stages lost about the same. \emph{Different by kind?} Only for absent questions, which can be lost in no other way than by answering. Lookups and chained questions both lost most answers at ranking. \emph{Does the stage with the most losses gain the most?} In two rounds of six. Ranking in round~3 and answering in round~5 gained clearly where the change elsewhere did not. In round~2 the methods at the failing stage gained nothing, and the change elsewhere was the one that was kept. In rounds 1, 4 and 6 nothing passed.
+
+\paragraph{What the counts were good for.} They showed how much could be won, and for which kind of question. With the two limits beside them, they showed that lookups had little left to win and chained questions much. They did not say which method would win it, and a count of causes should not be read as a forecast.
+
+\paragraph{More evidence is not yet more right answers.} In round~1 three methods brought all the evidence for many more chained questions, and few of those became right answers. The same methods gained clearly once the model was allowed to think. In the script, then, the order of improvements mattered, and a test of ranking alone would have dismissed it. In the app, too, ranking passed only together with thinking, although the part that thinking plays is not clear there. This agrees with the finding that gains measured one at a time do not add up \citep{levy2026lasagna}. A measure of retrieval alone would have shown the improvement in round~1 and hidden that it was not used.
+
+\paragraph{Judging passages together or alone.} The two prompted checks differ in many ways, so the comparison is not clean. Still, the check that reads passages one by one refused many questions whose evidence it had, while the check that reads them together and searches for what is missing gave the largest gain. For questions that chain facts, a passage's worth depends on the others.
+
+\paragraph{The price is time.} The app's final system takes 12.8 seconds per question instead of 1.8. Most of that comes from thinking. For lookups in the script, the final stack shows no clear gain for this price. Without thinking, the app with Granite takes 2.3 seconds. It gives 214 right answers on the working half against 229 with thinking.
+
+\paragraph{Counting refusals needs care.} Better search finds answers that a question set takes to be missing. A test that counts every answer to such a question as a mistake punishes better search. Questions meant to have no answer should be checked against the whole collection, and again after a stronger system has answered them.
+
+\section{Limits of the study}
+\begin{itemize}
+\item \textbf{One collection.} Wikipedia is clean, public, in English and well known to language models. Private documents are messier, and a model cannot know them in advance. With about 4,400 articles, the study says nothing about much larger collections, where rankings of methods can change \citep{levy2026lasagna}.
+\item \textbf{Few questions of each kind.} If two setups differ in a fifth of the answers, a gain must be about 9 points for chained questions and 11 for lookups to be found four times in five, before the correction. A method that fails the rule may still help a little.
+\item \textbf{Order matters.} The loop follows one path. A method set aside early might have helped later. Some were tried again, but not all combinations.
+\item \textbf{One generator.} Another model may lose its answers elsewhere. The agent's result in particular depends on it.
+\item \textbf{Stages not varied.} ``Not found'' points to cutting and embedding as well as to search. The rounds on finding tried only ways to search again, because every other cut or embedder needs a new index. The app also generated setups for these stages, which were not measured. Adding the article's title to each passage before embedding was not tried either.
+\item \textbf{The judge makes mistakes.} It disagreed with 7\% of the test grades, and with 12\% of the author's among them. The other test grades came from a language model. In the sample from this study it disagreed with 4 of the 97 grades that the author could decide, each time by being too strict with the starting system (Section~\ref{sec:grading}). The author, who graded, also develops the app.
+\item \textbf{The cleaning was not independent.} One language model read the questions. Three models, one of them the generator, chose which chained questions were read. Such a filter can favour the system behind it \citep{kumar2026audit}. The list of questions left out is published so that others can check it.
+\item \textbf{Evidence for chained questions is known only by article} (Section~\ref{sec:causes}).
+\item \textbf{Two app versions.} The app's final system comes from a later version of the app than the others, because corrective RAG that judges passages together had to be added. The code that searches, reranks and answers is the same in both.
+\item \textbf{The app is not open.} Its runs cannot be repeated exactly by others. The settings and all recorded answers are published, and so is the whole script, in which better ranking and corrective RAG also gain on chained questions.
+\end{itemize}
+
+\section{Conclusion}
+Counting where answers are lost, fixing that stage and counting again raised the right answers to chained questions clearly, also on questions that no setup had seen. But the count was not the reliable guide we expected. It showed how much there was to win and for which questions, and it named the stage that then gained in two rounds of six. What decided the gains was how the parts work together: in the script, ranking paid off once the generator could use the evidence, and a check paid off when it read the evidence as a whole. We suggest using the count to see how much can be won, always trying a change elsewhere beside it, and measuring every change by the answers of the whole system on one's own questions.
+
+\section*{Interests and availability}
+The author develops the app that generated the installable systems. The study was planned to be able to fail: its statement and rules were fixed before the first measurement, and methods that gained nothing are reported.
+
+The test code, the settings of every measured setup, the records of all runs and the list of questions left out are at \url{https://github.com/Scorpse/rag-stage-by-stage-paper}. The design app is a product of the author and stays private, and so do the installable systems, because they contain its code. Every number can therefore be recomputed from the recorded answers, and the script's runs can be repeated in full, but the app's systems can only be rebuilt from their settings with other software. Data sets are downloaded by script from their original sources and keep their own licences: Natural Questions CC BY-SA 3.0, FRAMES Apache 2.0, and the copy of its articles CC BY-SA 3.0 and GFDL.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{All comparisons}
+\label{app:all}
+Table~\ref{tab:all} gives every comparison on the working half, for each kind of question.
+
+\begin{table}[!ht]
+\centering\scriptsize
+\caption{Difference in percentage points between each method and the stack it was tried on, with the 95\% interval and the corrected $p$ value. Working half. Changes elsewhere are marked \textsuperscript{e}, and kept ones are bold.}
+\label{tab:all}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\input{tab_all.tex}}
+\end{table}
+
+\section{Changes to the plan}
+\label{app:changes}
+The changes that matter for reading the results, in order:
+\begin{enumerate}
+\item \textbf{During the question check.} The judge was changed (Section~\ref{sec:grading}). Questions whose facts are missing from the article texts were left out. The limit with the right documents takes the best passage of each needed article in turn, because before that some articles got no place.
+\item \textbf{Before any result of round 1 was seen.} Holm's correction covers all methods of a round together. A program applies the rule and chooses the rounds of the script from a fixed list of methods.
+\item \textbf{After round 2.} The author kept thinking for all kinds of question, which departs from the rule.
+\item \textbf{After round 3.} The program had stopped at a method with mixed results before judging the others; it now judges all first. The agent was not tried again. Twice the passages became the change elsewhere of round~4.
+\item \textbf{After round 4, and again after the unseen half was graded.} The budget was raised from 30 to 45 and then to 50 hours, so that the app could repeat the gains and the stacks in between could answer the unseen half.
+\item \textbf{Before any app result for it was graded.} Corrective RAG that judges all passages together was added to the app. The app does not repeat the BGE reranker.
+\item \textbf{After the app's first five systems were graded.} Granite without thinking was added as one more test. It cannot change which stack is final.
+\item \textbf{Before the unseen half was used.} The main comparison and one further comparison were named (Section~\ref{sec:unseen}).
+\item \textbf{After the unseen half was graded.} The absent questions were audited (Section~\ref{sec:audit}). The numbers fixed in advance stay the main result.
+\end{enumerate}
+
+\section{Prompts of the script}
+\label{app:prompts}
+\begin{description}[font=\normalfont\itshape]
+\input{prompts.tex}
+\end{description}
+For questions without documents the prompt is: Answer the question from what you know, as a short phrase or one sentence. If you do not know, reply exactly: I don't know.
+
+\end{document}

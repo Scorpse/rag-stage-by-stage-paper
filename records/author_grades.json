@@ -1,0 +1,1110 @@
+{
+ "population": {
+  "right": 644,
+  "not right": 73
+ },
+ "grades": [
+  {
+   "id": "nq-222856199972475455",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The thin driver in JDBC is referred to as the **Database-Protocol driver (Pure Java driver)**, which is also known as the **Type 4 driver**. This driver converts JDBC calls directly into a vendor-specific database protocol and is implemented entirely in Java, making it platform-independent. An example of this is the Oracle thin driver.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq-3587867296617760276",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The vascular layer of the eye is the **uvea**, which is the pigmented middle layer of the three concentric layers that make up the eye. It is also referred to as the **vascular tunic** and includes the iris, ciliary body, and choroid.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-323",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The Coffee Connection, the company credited with inventing the Frappuccino, was founded in 1988. Starbucks introduced Frappuccino Juice Blends in the summer of 2006. Therefore, the Coffee Connection was founded 18 years before Starbucks introduced juice-blended Frappuccinos.",
+   "judge": "wrong",
+   "author": "unsure"
+  },
+  {
+   "id": "fr-788",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The Japanese aircraft carrier is named Hiyō, and it was sunk during the Battle of the Philippine Sea on 20 June 1944. This battle occurred four months prior to the Battle of Leyte Gulf in October 1944.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--8074993547733090370",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The genre of *Diary of a Wimpy Kid: The Getaway* is Children's novel and Graphic Novel.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-134",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The mission that occurred on March 3, 1969 (the day Mariah Carey was born), was Apollo 9, which lasted from March 3 to March 13, 1969, a total of **11 days**.",
+   "judge": "wrong",
+   "author": "partly"
+  },
+  {
+   "id": "nq--8195710660897273976",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "Season 3 of The Riveras starts on March 11, 2018.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-654",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The height difference between the twin towers (48 meters) and the dome (27 meters) of the Istiklal Mosque in Sarajevo is **21 meters**.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq-7815138213728640354",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The original version of \"The Windmills of Your Mind\" was performed by Noel Harrison in the film *The Thomas Crown Affair* (1968).",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq-2588583207329611463",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The song \"A Whiter Shade of Pale\" was first performed by the British rock band Procol Harum, as it is listed as their debut single released on 12 May 1967.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-746",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The Formula One season in which nine people were killed at the Argentine Grand Prix was won by Alberto Ascari. The sources do not provide information about Ascari's age two years before sliced bread was first sold, as this detail is not mentioned in the supplied materials.",
+   "judge": "partly",
+   "author": "partly"
+  },
+  {
+   "id": "fr-361",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The original sale price of Tom Thomson’s \"Northern River\" was $500, while \"Northern Lake\" was sold for $250.",
+   "judge": "partly",
+   "author": "right"
+  },
+  {
+   "id": "fr-421",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The director of the 2016 film *La La Land*, Damien Chazelle, was born in Providence, Rhode Island.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-403",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "In chronological order:  \n- **1914**: Benny Kauff hit for a .370 batting average.  \n- **2001**: Barry Bonds hit for a .370 batting average.  \n\nTony Gwynn's .370 batting average seasons are not mentioned in the provided sources.",
+   "judge": "wrong",
+   "author": "partly"
+  },
+  {
+   "id": "fr-463",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "Akira Toriyama was 52 years old when Pokémon Diamond and Pearl was released in North America in 2007.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-335",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The key members of the original lineup of Queen were Freddie Mercury (lead vocals, piano), Brian May (guitar, vocals), and Roger Taylor (drums, vocals). Brian May and Roger Taylor were also original members of the band Smile. Smile began in 1968 and ended in 1970.",
+   "judge": "partly",
+   "author": "partly"
+  },
+  {
+   "id": "nq--704529031648349308",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "Kate Mulgrew plays Red on Orange Is the New Black.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--5061926765893337070",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The red wolf is native to the southeastern United States. Originally, it was distributed throughout the eastern United States from the Atlantic Ocean to central Texas, and in the north from the Ohio River Valley, northern Pennsylvania, and southern New York south to the Gulf of Mexico.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--4222264770799630551",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "Christopher Columbus explored the waters of Cuba, the Bahamas, and Hispaniola. He reached an island in the Bahamas in 1492 and later sailed to present-day Cuba and then to Hispaniola.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq-2316219466458554937",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "Aphasia is a term defining difficulty or loss of ability to use language, including speaking, understanding, reading, and writing.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--1546147308403024577",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The Mona Lisa was stolen from the Louvre in 1911 by **Vincenzo Peruggia**, who attributed his actions to Italian patriotism, believing the painting should belong to Italy. This is corroborated by sources detailing his theft and subsequent arrest.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--523751984486228566",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The middle cranial fossa contains the temporal lobes of the brain and the pituitary gland.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-449",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "Charlotte Brontë died in 1855, while Jane Austen died in 1817. Therefore, Charlotte Brontë lived longer than Jane Austen.",
+   "judge": "wrong",
+   "author": "unsure"
+  },
+  {
+   "id": "nq-6023159022192897262",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "A limit of a function does not exist when some inputs very close to $ p $ are taken to outputs that stay a fixed distance apart, meaning the function does not approach a single value. Additionally, if the oscillation of $ f $ at $ p $ is non-zero, the limit also does not exist. For example, if the left-hand and right-hand limits at a point differ (as seen in the piecewise function example where the limit at $ x = 0 $ fails to exist due to conflicting one-sided limits), the overall limit does not exist.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-503",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The heavy metal in question is lead, as it is the only heavy metal explicitly mentioned in the sources. The atomic number of lead is 82. The sum of its digits is 8 + 2 = **10**. \n\nThe connection to Prince Philip's awards program is inferred through the name \"Duke of Edinburgh's Award,\" but the specific tier name matching a heavy metal is not directly stated in the sources. However, lead's atomic number is grounded in. \n\nAnswer: **10**.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-369",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The men executed by firing squad in Kilmainham Gaol on 12 May 1916 (the same year as the Battle of the Somme, which occurred in 1916) were **James Connolly** and **Seán Mac Diarmada**. \n\n- **James Connolly** was born in 1868 and died in 1916, making him **48 years old** at the time of his execution.  \n- **Seán Mac Diarmada** was born in 1883 and died in 1916, making him **33 years old** at the time of his execution.  \n\nThe sum of their ages is **48 + 33 = 81**.  \n\nSources:,.",
+   "judge": "partly",
+   "author": "wrong"
+  },
+  {
+   "id": "nq--7186555013910059700",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The Chandra and Bhaga rivers meet at Tandi in Lahaul.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-462",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq--163195825366469164",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The papillary layer of the skin lies in the superficial area adjacent to the epidermis.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-812",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The name of the father of the first cousin of the mother of the man whose name inspired the naming of the lunar mountain \"Mons Hansteen\" is Johannes Mathias Hansteen.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq--4036894528440923365",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The term \"robot\" originates from the Czech word *robota*, meaning \"forced labor\" or \"drudgery,\" which was used in Slavic languages to describe serf labor under feudal systems. It was first applied to artificial automata in Karel Čapek's 1920 play *R.U.R.* (Rossum's Universal Robots), though Čapek credited his brother Josef Čapek as the true inventor of the term. The play depicted mass-produced, emotionless workers, drawing on the historical connotation of *robota* as compulsory labor.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-598",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The singer who won the Grammy Award for Song of the Year in 2008 was Amy Winehouse. She performed at Nelson Mandela's 90th Birthday Party concert in London on 27 June 2008. The first name of the person for whom the birthday party was held is \"Nelson,\" which contains **3 vowels** (e, i, o). \n\nAnswer: 3.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-662",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The British prime minister of the 1990s with the most children mentioned in the sources is Tony Blair, who has four children: Euan, Nicky, Kathryn, and Leo. The sources do not provide information about the number of children for other prime ministers from the 1990s, such as John Major.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--4417086040246134402",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "Congress passed the National Cancer Institute Act on August 5, 1937.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-422",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The budget for Peter Jackson's King Kong was $175 million, while the budget for John Guillermin's version of King Kong was $24 million. Therefore, the budget of Peter Jackson's King Kong was higher by $151 million.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-374",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "Yuri Shefler was 43 years old when Serene was delivered to him in August 2011.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq-8029901619424338449",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The United Kingdom and the United States became close military allies during World War II, with their relationship formalized as the \"Special Relationship\" built as wartime allies since 1940. This partnership was further solidified through joint actions such as the Atlantic Charter issued in August 1941, which outlined shared post-war goals.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-226",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The first two women who won the Nobel Prize and were also mothers are Marie Curie and her daughter Irène Joliot-Curie. Marie Curie (1903, 1911) and Irène Joliot-Curie (1935) form the only mother–daughter pair to have won Nobel Prizes.",
+   "judge": "wrong",
+   "author": "partly"
+  },
+  {
+   "id": "nq--264420295933348215",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The US release date of The Witch and the Hundred Knight 2 was March 27, 2018.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-456",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The person who played the Joker in *The Dark Knight* (2008) was Heath Ledger, who had a daughter named Matilda Rose. According to the sources, Matilda would gain full ownership of her father's Oscar statuette at age 18 in 2023, indicating she was born in 2005. The 50th anniversary of *The Dark Knight* would occur in 2058 (2008 + 50). Matilda would thus be **53 years old** in 2058 (2058 − 2005 = 53). \n\nAnswer: 53.",
+   "judge": "partly",
+   "author": "partly"
+  },
+  {
+   "id": "fr-58",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The sources mention the 2015 Pokémon World Championships in Boston, Massachusetts (contiguous U.S.), and the 2012 event in Hawaii (non-contiguous). Since Hawaii is not part of the contiguous U.S., only the 2015 event qualifies. No other years are explicitly listed in the sources for the contiguous U.S. during Obama’s presidency (2009–2017). Thus, **one** championship occurred in the contiguous U.S. during this period. \n\nAnswer: 1.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq--3310154792386934413",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The last time the Astros won the World Series was in 2022, as mentioned in the context of Games 1, 2, and 6 of the 2022 World Series being held at Minute Maid Park, with the Astros winning their second World Series championship in Game 6.",
+   "judge": "wrong",
+   "author": "right"
+  },
+  {
+   "id": "nq--7475618662654372287",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The name of the weapon the Grim Reaper carries is a scythe.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-398",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "Wisconsin Highway 34 runs through Marathon County and Wood County. Based on the 2020 census data, Marathon County has a population of 138,013, while Wood County has a population of 74,207. Therefore, the seat of the most populous county is Wausau, which is the county seat of Marathon County.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-250",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The Sikh Empire's capital, Lahore, came under the rule of the British Crown in 1849.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-487",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "Fred Rogers was born in 1928. The movie \"A Beautiful Day in the Neighborhood\" was released in the U.S. in 2019. If Mr. Rogers were still alive, he would have been 91 years old when the movie came out in the U.S.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--7653704780880979706",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The second book in the Alchemyst series is The Magician.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-56",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The display is located in Crystal Palace Park in London, and the dinosaur species in question is **Mosasaurus**. At the time of its creation (1852–1854), only the head and back of the Mosasaurus were built, with the rest of its body submerged underwater, as the scientific understanding of its anatomy was incomplete. The sources do not specify what the rest of the body looked like after all, as the model was left \"unseen and undefined\". However, a new Mosasaurus sculpture was commissioned in 2023 as part of ongoing efforts to update the park's exhibits. \n\n**Location in 2024**: Crystal Palace Park, London.  \n**Species**: Mosasaurus.  \n**Rest of the body**: Not completed in the original model; submerged and undefined.",
+   "judge": "partly",
+   "author": "partly"
+  },
+  {
+   "id": "nq-3581703127157842174",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The Right to Buy scheme started in 1980.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--3088831012491766629",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The final season of Game of Thrones is season 8.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--2419576910417046724",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "Southend Pier is the longest pleasure pier in the world and is located in the UK, making it the longest pier in the UK.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq-8770209312170080158",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3",
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "Cliff Richard sang the song \"Suddenly\" with Olivia Newton-John.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--1116288849470511210",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "France and Belgium invaded the Ruhr between 1923 and 1925.",
+   "judge": "partly",
+   "author": "right"
+  },
+  {
+   "id": "fr-250",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The Sikh Empire's capital, Lahore, came under the rule of the British Crown in 1849 after the annexation of Punjab by the East India Company, as stated in the sources.",
+   "judge": "partly",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-135",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The Chinese name for the bodhisattva that the Sensoji temple is dedicated to is Kannon, also known as Avalokiteśvara.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq--3533480353388646236",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "A bond that the issuer has the right to pay off before its maturity date is referred to as a callable bond.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq-4103271350467608333",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The song \"She's Always a Woman\" was written by Billy Joel.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-392",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The original iPhone 8 GB model was first released at a price of $599. The iPhone X was released at a starting price of $999. Therefore, the price difference between the original iPhone 8 GB and the iPhone X at their respective releases was $400.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-80",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The warmest decade since the 17th century around the Arctic Ocean (which surrounds Litke Deep) was 1995–2005, with temperatures 2 °C (3.6 °F) above the 1951–1990 average.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-620",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "Anastasia was born on 18 June 1901. If she had been alive when the 90s cartoon movie based on her was released, she would have been approximately 90 years old.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq--264420295933348215",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The US release date of *The Witch and the Hundred Knight 2* was May 25, 2017.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-575",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq-802677011826729357",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "Daren Kagasoff played Ricky Underwood in *The Secret Life of the American Teenager*.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-722",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The event was first named as a \"flight\" in a book by the Reverend C. P. Meehan that was published in 1868.",
+   "judge": "partly",
+   "author": "partly"
+  },
+  {
+   "id": "fr-714",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The Lego Avatar theme debuted on 1 October 2022. The sources do not specify the release date of the original *Avatar* movie, so the number of years between its release and the Lego theme's debut cannot be determined from the provided information.",
+   "judge": "partly",
+   "author": "partly"
+  },
+  {
+   "id": "nq--4804403745386446066",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The release date for Episode 5 of Batman: The Enemy Within was March 27, 2018.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-686",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The Kim Jong Un impersonator interviewed by USA Today, Minyong Kim, enrolled at the University of Illinois Urbana-Champaign in 2009. Hugh Hefner, the founder of Playboy, graduated from the same university in 1949. The difference between 2009 and 1949 is **60 years**. \n\nAnswer: 60 years.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-65",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The actress who played Trudi Frazer in \"Once Upon a Time in Hollywood,\" Julia Butters, began her career doing commercials and had her first speaking role in Criminal Minds. Before her role in \"Once Upon a Time in Hollywood,\" she had roles in the Amazon Prime Video series Transparent and the ABC sitcom American Housewife. Therefore, she had acted in at least three projects before \"Once Upon a Time in Hollywood\".",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-351",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "John Glenn flew the same type of aircraft (Grumman F9F Panther) during the Korean War as Neil Armstrong.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--1546147308403024577",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The Mona Lisa was stolen from the Louvre in 1911 by Vincenzo Peruggia.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-525",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The banana split, invented in Latrobe, Pennsylvania, shares its birthplace with Fred Rogers, who was also born in Latrobe.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-315",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-351",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "John Glenn flew the same type of aircraft during the Korean War as the first man to step on the moon.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-61",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "Yoshihiro Togashi won the Shogakukan Manga Award for authoring *YuYu Hakusho*.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-147",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The auction house where the painting was sold, Christie's, was founded in 1766.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--2756184966764635962",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "Tim Hortons began expanding into the USA in the early 2000s, with specific mentions of openings at US military bases starting in 2009, such as Fort Knox and Naval Station Norfolk. Additionally, the first expansion into Indiana was the opening of a location in Richmond, Indiana's east central side, though the exact date for this location is not specified in the sources.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq-6762133121441037463",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The girl in the Hinder music video for \"Lips of an Angel\" is Emmanuelle Chriqui, who portrays the former lover in the narrative.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-283",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The poet who referred to Wyndham Lewis as \"that lonely old volcano of the Right\" was W. H. Auden. The last prose book written by Auden, as indicated in the sources, is *The Enchafèd Flood: The Romantic Iconography of the Sea* (1950).",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-454",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "During the year that Serbia became an independent republic after separation from Montenegro (2006), the Nobel Prize for Literature was won by José Saramago.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq-1196743193353431992",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3",
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The lion's mane jellyfish's species within its genus is *Cyanea capillata*.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--2419576910417046724",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The longest pier in the UK is Southend Pier, which is noted as \"the longest pleasure pier in the world\" and extends 1.34 miles (2.16 km) into the Thames Estuary.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--6838591751616736870",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The release date of Yo La Tengo's *There's a Riot Going On* is March 16, 2018.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-610",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The film in which Jake Gyllenhaal played his second lead role, Donnie Darko, was not a box office success on its initial 2001 release; eventually, the film became a cult favorite. The exact box office gross for its initial run is not provided in the sources.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-739",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The earliest known media use of the theme song \"Harder Than You Think\" was as the title music for Channel 4's 2012 Summer Paralympics coverage, before it became the permanent theme for *The Last Leg*.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "nq-8029901619424338449",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The United Kingdom and the United States became close military allies during World War II, which helped cement their relationship into what is known as the \"Special Relationship\".",
+   "judge": "partly",
+   "author": "partly"
+  },
+  {
+   "id": "fr-628",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "Naruto Uzumaki and Sasuke Uchiha can perfectly use the Rasengan technique. In Boruto: Naruto the Movie (2015), Sasuke agrees to train Boruto once he learns the Rasengan, a move often used by Naruto.",
+   "judge": "partly",
+   "author": "wrong"
+  },
+  {
+   "id": "nq-5819386267283467034",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The United States men's national ice hockey team won the Olympics in 1960 and 1980.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-624",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The two rivers that pass through the hometown of the famous Chinese philosopher who was born as Kong Qiu are the Si River and the Yi River.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-436",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The founding name of the company that ran the coal mining camp in Westfield, Alabama (where Willie Mays was born) was the **Tennessee Coal & Iron Co.**.",
+   "judge": "wrong",
+   "author": "unsure"
+  },
+  {
+   "id": "nq--4874966898403317469",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "Paracelsus said \"the dose makes the poison,\" which is often condensed to the principle that \"the poison is in the dose\".",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-398",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "unseen",
+   "answer": "The most populous county that Wisconsin Highway 34 runs through, based on 2020 census data, is Marathon County, whose county seat is Wausau. Marathon County had a population of 138,013, compared to Wood County's population of 74,207.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-226",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The first two women who won the Nobel Prize, in any category, who were also mothers are Marie Curie and her daughter, Irène Joliot-Curie.",
+   "judge": "partly",
+   "author": "partly"
+  },
+  {
+   "id": "fr-332",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The animal is the chinchilla. It is more distantly related to the capybara, and it has the densest fur of all land-dwelling mammals.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq-7005697705009934957",
+   "kind": "lookup",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The song \"It Ain't Me\" is sung by Selena Gomez.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-653",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "Nikoleta Kyriakopoulou is the Greek pole vaulter who participated in the 2020 Summer Olympics in Tokyo and won the IAAF Diamond League in 2015. She became the first Greek athlete to win the IAAF Diamond League. However, the sources do not explicitly mention her winning a \"gold\" medal at the Diamond League, only that she set a world lead and improved her Greek record during the 2015 season.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "nq--7475618662654372287",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The Grim Reaper is depicted as carrying a scythe,.",
+   "judge": "right",
+   "author": "right"
+  },
+  {
+   "id": "fr-335",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "working",
+   "answer": "The key members of the original lineup of the rock band Queen were Freddie Mercury (lead vocals, piano), Brian May (guitar, vocals), Roger Taylor (drums, vocals), and John Deacon (bass). Brian May and Roger Taylor were also original members of the band Smile. The band Smile began in 1968 and ended in 1970.",
+   "judge": "partly",
+   "author": "right"
+  },
+  {
+   "id": "fr-712",
+   "kind": "chained",
+   "setups": [
+    "b0-baseline-v3"
+   ],
+   "half": "unseen",
+   "answer": "The Sheepdogs had three Juno nominations: for Single of the Year, Rock Album of the Year, and Group of the Year. The Northern Pikes are not mentioned as having any Juno nominations in the sources provided. Wide Mouth Mason was nominated for Best New Group at the 1998 Juno Awards. Therefore, combined, the Saskatoon bands The Northern Pikes, Wide Mouth Mason, and The Sheepdogs had four Juno Awards nominations before the COVID-19 pandemic.",
+   "judge": "wrong",
+   "author": "wrong"
+  },
+  {
+   "id": "fr-731",
+   "kind": "chained",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The winners of the Men's Pairs division at the 1988 World Indoor Bowls Championship were Ian Schuback and Jim Yates. \n\n- **Ian Schuback** was born on 4 September 1952, making him **36 years old** in 1988.  \n- **Jim Yates** was born on 11 October 1934, making him **54 years old** in 1988.  \n\nThese ages are calculated based on their birth dates and the event year (1988).",
+   "judge": "partly",
+   "author": "wrong"
+  },
+  {
+   "id": "nq--7876533033876892996",
+   "kind": "lookup",
+   "setups": [
+    "l5-granite-crag"
+   ],
+   "half": "working",
+   "answer": "The speaker in \"Shooting an Elephant\" is the English narrator, described as a police officer in Burma. While the text does not explicitly confirm the narrator's identity as George Orwell, the essay is attributed to him, and he writes in the first person, suggesting it is his own experience. The degree to which the account is autobiographical is disputed, but the narrator's perspective is presented as the author's own.",
+   "judge": "right",
+   "author": "right"
+  }
+ ]
+}

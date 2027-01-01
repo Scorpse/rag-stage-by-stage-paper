@@ -1,0 +1,85 @@
+{
+  "bindings": {
+    "parser": {
+      "plugin_id": "text-parser",
+      "config": {},
+      "secret_refs": {}
+    },
+    "chunker": {
+      "plugin_id": "recursive-chunker",
+      "config": {},
+      "secret_refs": {}
+    },
+    "embedder": {
+      "plugin_id": "sentence-transformers",
+      "config": {
+        "document_prefix": "",
+        "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+        "device": "cuda:0",
+        "normalize": true,
+        "batch_size": 16,
+        "max_length": 1024,
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "dimensions": 1024,
+        "model": "Qwen/Qwen3-Embedding-0.6B"
+      },
+      "secret_refs": {}
+    },
+    "vector_store": {
+      "plugin_id": "qdrant",
+      "config": {
+        "dimensions": 1024,
+        "deployment_mode": "managed"
+      },
+      "secret_refs": {}
+    },
+    "lexical_store": {
+      "plugin_id": "sqlite-fts",
+      "config": {},
+      "secret_refs": {}
+    },
+    "generator": {
+      "plugin_id": "ollama",
+      "config": {
+        "model": "qwen3:14b",
+        "deployment_mode": "managed",
+        "timeout": 600,
+        "generation_context_tokens": 16384,
+        "temperature": 0,
+        "seed": 42,
+        "max_output_tokens": 1024,
+        "think": "off"
+      },
+      "secret_refs": {}
+    },
+    "reranker": {
+      "plugin_id": "sentence-transformers",
+      "config": {
+        "model": "ibm-granite/granite-embedding-reranker-english-r2",
+        "revision": "d09d3d6971b689bf9c23839e45a470874d46e13a",
+        "device": "cuda:0",
+        "max_length": 1024
+      },
+      "secret_refs": {}
+    }
+  },
+  "pipeline": {
+    "mode": "hybrid",
+    "top_k": 5,
+    "retrieve_k": 40,
+    "chunk_size": 1200,
+    "chunk_overlap": 150,
+    "augmentation": {
+      "instructions": "Answer from the supplied sources. Cite sources as [1], [2]. If the sources do not contain the answer, reply exactly: Not in the sources."
+    }
+  },
+  "name": "rag-study-r4-granite-fast",
+  "mode": "custom",
+  "sources": [],
+  "docker": {
+    "project": "rag-study-r4-granite-fast",
+    "host_port": 28837,
+    "subnet": "10.77.38.0/24",
+    "gpu": true
+  }
+}

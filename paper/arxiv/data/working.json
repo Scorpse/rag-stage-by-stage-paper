@@ -1,0 +1,851 @@
+{
+"pairs": [
+{
+"round": "1",
+"base": "qwen3-14b/base0",
+"method": "qwen3-14b/base0+reranker_bge-v2-m3",
+"lookup": [
+0.0167,
+-0.0417,
+0.075,
+0.6627
+],
+"chained": [
+0.075,
+0.02,
+0.13,
+0.0133
+],
+"absent": [
+-0.0172,
+-0.1379,
+0.0862,
+0.8927
+]
+},
+{
+"round": "1",
+"base": "qwen3-14b/base0",
+"method": "qwen3-14b/base0+reranker_granite-rr",
+"lookup": [
+0.0333,
+-0.0167,
+0.0833,
+0.2511
+],
+"chained": [
+0.065,
+0.01,
+0.12,
+0.0271
+],
+"absent": [
+-0.1379,
+-0.2414,
+-0.0345,
+0.0079
+]
+},
+{
+"round": "1",
+"base": "qwen3-14b/base0",
+"method": "qwen3-14b/base0+budget_3000",
+"lookup": [
+0.025,
+-0.0167,
+0.0667,
+0.3425
+],
+"chained": [
+0.055,
+0.01,
+0.1,
+0.0269
+],
+"absent": [
+-0.069,
+-0.1552,
+0.0,
+0.1309
+]
+},
+{
+"round": "1",
+"base": "qwen3-14b/base0",
+"method": "qwen3-14b/base0+search_dense+splade-pp",
+"lookup": [
+-0.0333,
+-0.0917,
+0.025,
+0.3115
+],
+"chained": [
+0.025,
+-0.03,
+0.08,
+0.4421
+],
+"absent": [
+-0.0172,
+-0.1379,
+0.1034,
+0.8779
+]
+},
+{
+"round": "2",
+"base": "qwen3-14b/base0",
+"method": "qwen3-14b/base0+flow_second",
+"lookup": [
+-0.0417,
+-0.1,
+0.0083,
+0.1675
+],
+"chained": [
+-0.005,
+-0.055,
+0.045,
+0.9129
+],
+"absent": [
+0.0345,
+-0.0517,
+0.1207,
+0.5509
+]
+},
+{
+"round": "2",
+"base": "qwen3-14b/base0",
+"method": "qwen3-14b/base0+flow_rounds",
+"lookup": [
+0.0,
+-0.0417,
+0.0417,
+1.0
+],
+"chained": [
+0.035,
+-0.01,
+0.08,
+0.1701
+],
+"absent": [
+-0.0517,
+-0.1207,
+0.0,
+0.0879
+]
+},
+{
+"round": "2",
+"base": "qwen3-14b/base0",
+"method": "qwen3-14b/base0+flow_agent",
+"lookup": [
+-0.325,
+-0.4083,
+-0.2417,
+0.0001
+],
+"chained": [
+-0.07,
+-0.135,
+-0.005,
+0.0363
+],
+"absent": [
+-0.3793,
+-0.5172,
+-0.2414,
+0.0001
+]
+},
+{
+"round": "2",
+"base": "qwen3-14b/base0",
+"method": "qwen3-14b/base0+think_True",
+"lookup": [
+-0.0417,
+-0.0833,
+-0.0083,
+0.0145
+],
+"chained": [
+-0.01,
+-0.065,
+0.045,
+0.8083
+],
+"absent": [
+0.1552,
+0.0517,
+0.2586,
+0.0033
+]
+},
+{
+"round": "3",
+"base": "qwen3-14b/base1",
+"method": "qwen3-14b/base1+reranker_granite-rr",
+"lookup": [
+0.0667,
+0.0167,
+0.1167,
+0.0067
+],
+"chained": [
+0.15,
+0.095,
+0.205,
+0.0001
+],
+"absent": [
+-0.0862,
+-0.1724,
+0.0,
+0.0627
+]
+},
+{
+"round": "3",
+"base": "qwen3-14b/base1",
+"method": "qwen3-14b/base1+reranker_bge-v2-m3",
+"lookup": [
+0.025,
+-0.0417,
+0.0917,
+0.5053
+],
+"chained": [
+0.145,
+0.08,
+0.21,
+0.0001
+],
+"absent": [
+-0.1034,
+-0.1897,
+-0.0345,
+0.0037
+]
+},
+{
+"round": "3",
+"base": "qwen3-14b/base1",
+"method": "qwen3-14b/base1+budget_3000",
+"lookup": [
+0.075,
+0.025,
+0.1333,
+0.0035
+],
+"chained": [
+0.17,
+0.12,
+0.225,
+0.0001
+],
+"absent": [
+-0.0172,
+-0.0862,
+0.0345,
+0.7859
+]
+},
+{
+"round": "3",
+"base": "qwen3-14b/base1",
+"method": "qwen3-14b/base1+search_dense+splade-pp",
+"lookup": [
+0.0083,
+-0.05,
+0.0667,
+0.8921
+],
+"chained": [
+0.045,
+-0.01,
+0.105,
+0.1483
+],
+"absent": [
+-0.0345,
+-0.1034,
+0.0345,
+0.4409
+]
+},
+{
+"round": "4",
+"base": "qwen3-14b/base2",
+"method": "qwen3-14b/base2+flow_second",
+"lookup": [
+0.0,
+-0.0333,
+0.0333,
+1.0
+],
+"chained": [
+0.005,
+-0.055,
+0.065,
+0.9225
+],
+"absent": [
+-0.0345,
+-0.0862,
+0.0,
+0.2685
+]
+},
+{
+"round": "4",
+"base": "qwen3-14b/base2",
+"method": "qwen3-14b/base2+flow_rounds",
+"lookup": [
+-0.0083,
+-0.0417,
+0.025,
+0.8119
+],
+"chained": [
+0.05,
+0.005,
+0.1,
+0.0451
+],
+"absent": [
+-0.0172,
+-0.0862,
+0.0345,
+0.7777
+]
+},
+{
+"round": "4",
+"base": "qwen3-14b/base2",
+"method": "qwen3-14b/base2+budget_3000",
+"lookup": [
+0.0167,
+-0.0167,
+0.05,
+0.4499
+],
+"chained": [
+0.05,
+0.005,
+0.095,
+0.0419
+],
+"absent": [
+0.0172,
+0.0,
+0.0517,
+0.7241
+]
+},
+{
+"round": "5",
+"base": "qwen3-14b/base2",
+"method": "qwen3-14b/base2+flow_crag",
+"lookup": [
+0.0083,
+0.0,
+0.025,
+0.7125
+],
+"chained": [
+0.14,
+0.085,
+0.195,
+0.0001
+],
+"absent": [
+0.0345,
+-0.0517,
+0.1207,
+0.5269
+]
+},
+{
+"round": "5",
+"base": "qwen3-14b/base2",
+"method": "qwen3-14b/base2+flow_selfrag",
+"lookup": [
+0.0,
+-0.05,
+0.05,
+1.0
+],
+"chained": [
+-0.23,
+-0.295,
+-0.165,
+0.0001
+],
+"absent": [
+-0.0172,
+-0.0862,
+0.0517,
+0.8247
+]
+},
+{
+"round": "5",
+"base": "qwen3-14b/base2",
+"method": "qwen3-14b/base2+search_dense+splade-pp",
+"lookup": [
+0.0167,
+-0.0167,
+0.05,
+0.4501
+],
+"chained": [
+-0.005,
+-0.045,
+0.035,
+0.8951
+],
+"absent": [
+-0.0172,
+-0.069,
+0.0345,
+0.7781
+]
+},
+{
+"round": "6",
+"base": "qwen3-14b/base3",
+"method": "qwen3-14b/base3+reranker_bge-v2-m3",
+"lookup": [
+-0.05,
+-0.1,
+0.0,
+0.0683
+],
+"chained": [
+0.01,
+-0.05,
+0.07,
+0.8057
+],
+"absent": [
+-0.0172,
+-0.0862,
+0.0517,
+0.8149
+]
+},
+{
+"round": "6",
+"base": "qwen3-14b/base3",
+"method": "qwen3-14b/base3+budget_3000",
+"lookup": [
+0.025,
+-0.0083,
+0.0667,
+0.2417
+],
+"chained": [
+0.06,
+0.005,
+0.115,
+0.0383
+],
+"absent": [
+-0.0172,
+-0.0517,
+0.0,
+0.7357
+]
+},
+{
+"round": "6",
+"base": "qwen3-14b/base3",
+"method": "qwen3-14b/base3+search_dense+splade-pp",
+"lookup": [
+0.0083,
+-0.0167,
+0.0333,
+0.7915
+],
+"chained": [
+0.02,
+-0.025,
+0.065,
+0.4611
+],
+"absent": [
+-0.0517,
+-0.1379,
+0.0172,
+0.2369
+]
+},
+{
+"round": "app",
+"base": "app/b0-baseline-v3",
+"method": "app/b1-thinking",
+"lookup": [
+0.0,
+-0.0333,
+0.0333,
+1.0
+],
+"chained": [
+0.01,
+-0.04,
+0.06,
+0.7623
+],
+"absent": [
+0.0345,
+-0.0345,
+0.1034,
+0.4467
+]
+},
+{
+"round": "app",
+"base": "app/b1-thinking",
+"method": "app/r3-granite",
+"lookup": [
+0.05,
+0.0,
+0.1083,
+0.0947
+],
+"chained": [
+0.09,
+0.025,
+0.155,
+0.0089
+],
+"absent": [
+-0.0345,
+-0.0862,
+0.0,
+0.2615
+]
+},
+{
+"round": "app",
+"base": "app/b1-thinking",
+"method": "app/p1-ten-passages",
+"lookup": [
+0.0667,
+0.0167,
+0.125,
+0.0209
+],
+"chained": [
+0.09,
+0.045,
+0.135,
+0.0001
+],
+"absent": [
+-0.0345,
+-0.0862,
+0.0,
+0.2625
+]
+},
+{
+"round": "app",
+"base": "app/r3-granite",
+"method": "app/p2-granite-ten",
+"lookup": [
+0.0,
+-0.0333,
+0.0333,
+1.0
+],
+"chained": [
+0.065,
+0.005,
+0.13,
+0.0439
+],
+"absent": [
+0.0,
+-0.0517,
+0.0517,
+1.0
+]
+},
+{
+"round": "app",
+"base": "app/r3-granite",
+"method": "app/l5-granite-crag",
+"lookup": [
+0.025,
+0.0,
+0.0583,
+0.0931
+],
+"chained": [
+0.11,
+0.05,
+0.17,
+0.0005
+],
+"absent": [
+-0.0172,
+-0.0517,
+0.0,
+0.7169
+]
+},
+{
+"round": "app2",
+"base": "app/b0-baseline-v3",
+"method": "app/r4-granite-fast",
+"lookup": [
+0.0417,
+-0.0083,
+0.0917,
+0.1231
+],
+"chained": [
+0.055,
+0.0,
+0.11,
+0.0617
+],
+"absent": [
+-0.0862,
+-0.1724,
+0.0,
+0.0615
+]
+}
+],
+"causes": {
+"qwen3-14b/base0": {
+"lookup": {
+"not found": 4,
+"ranked too low": 7,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 1,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 108
+},
+"chained": {
+"not found": 50,
+"ranked too low": 70,
+"wrong with the evidence there": 21,
+"declined with the evidence there": 11,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 48
+},
+"absent": {
+"not found": 0,
+"ranked too low": 0,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 0,
+"answered but should decline": 10,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 48
+}
+},
+"qwen3-14b/base1": {
+"lookup": {
+"not found": 4,
+"ranked too low": 9,
+"wrong with the evidence there": 2,
+"declined with the evidence there": 1,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 1,
+"right": 103
+},
+"chained": {
+"not found": 53,
+"ranked too low": 72,
+"wrong with the evidence there": 8,
+"declined with the evidence there": 20,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 1,
+"right": 46
+},
+"absent": {
+"not found": 0,
+"ranked too low": 0,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 0,
+"answered but should decline": 1,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 57
+}
+},
+"qwen3-14b/base2": {
+"lookup": {
+"not found": 4,
+"ranked too low": 0,
+"wrong with the evidence there": 3,
+"declined with the evidence there": 2,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 111
+},
+"chained": {
+"not found": 48,
+"ranked too low": 43,
+"wrong with the evidence there": 14,
+"declined with the evidence there": 19,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 76
+},
+"absent": {
+"not found": 0,
+"ranked too low": 0,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 0,
+"answered but should decline": 6,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 52
+}
+},
+"qwen3-14b/base3": {
+"lookup": {
+"not found": 3,
+"ranked too low": 0,
+"wrong with the evidence there": 3,
+"declined with the evidence there": 2,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 112
+},
+"chained": {
+"not found": 28,
+"ranked too low": 36,
+"wrong with the evidence there": 16,
+"declined with the evidence there": 16,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 104
+},
+"absent": {
+"not found": 0,
+"ranked too low": 0,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 0,
+"answered but should decline": 4,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 54
+}
+},
+"app/b0-baseline-v3": {
+"lookup": {
+"not found": 5,
+"ranked too low": 6,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 3,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 106
+},
+"chained": {
+"not found": 48,
+"ranked too low": 74,
+"wrong with the evidence there": 4,
+"declined with the evidence there": 31,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 43
+},
+"absent": {
+"not found": 0,
+"ranked too low": 0,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 0,
+"answered but should decline": 4,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 54
+}
+},
+"app/r3-granite": {
+"lookup": {
+"not found": 4,
+"ranked too low": 0,
+"wrong with the evidence there": 1,
+"declined with the evidence there": 3,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 112
+},
+"chained": {
+"not found": 48,
+"ranked too low": 47,
+"wrong with the evidence there": 2,
+"declined with the evidence there": 38,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 2,
+"right": 63
+},
+"absent": {
+"not found": 0,
+"ranked too low": 0,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 0,
+"answered but should decline": 4,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 54
+}
+},
+"app/l5-granite-crag": {
+"lookup": {
+"not found": 4,
+"ranked too low": 0,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 1,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 115
+},
+"chained": {
+"not found": 34,
+"ranked too low": 50,
+"wrong with the evidence there": 8,
+"declined with the evidence there": 21,
+"answered but should decline": 0,
+"the setup failed": 0,
+"the reply was cut": 2,
+"right": 85
+},
+"absent": {
+"not found": 0,
+"ranked too low": 0,
+"wrong with the evidence there": 0,
+"declined with the evidence there": 0,
+"answered but should decline": 5,
+"the setup failed": 0,
+"the reply was cut": 0,
+"right": 53
+}
+}
+}
+}

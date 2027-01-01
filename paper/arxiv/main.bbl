@@ -1,0 +1,289 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Apurba et~al.(2026)Apurba, Hasan, Shehab, and Azad]{apurba2026sciret}
+Kaysarul~Anas Apurba, Md.~Hasibul Hasan, Rofiqul~Alam Shehab, and Asab Azad.
+\newblock {SciRet: A Compute-Aware Empirical Study of Retrieval and Reranking
+  for Scientific RAG}.
+\newblock arXiv:2608.03860, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.03860}.
+
+\bibitem[Asai et~al.(2023)Asai, Wu, Wang, Sil, and Hajishirzi]{asai2024selfrag}
+Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil, and Hannaneh Hajishirzi.
+\newblock {Self-RAG: Learning to Retrieve, Generate, and Critique through
+  Self-Reflection}.
+\newblock arXiv:2310.11511, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.11511}.
+
+\bibitem[Awasthy et~al.(2025)Awasthy, Trivedi, Li, Doshi, Bhat, P, Kumar, Yang,
+  Iyer, Daniels, et~al.]{awasthy2025granite}
+Parul Awasthy, Aashka Trivedi, Yulong Li, Meet Doshi, Riyaz Bhat, Vignesh P,
+  Vishwajeet Kumar, Yushu Yang, Bhavani Iyer, Abraham Daniels, et~al.
+\newblock {Granite Embedding R2 Models}.
+\newblock arXiv:2508.21085, 2025.
+\newblock URL \url{https://arxiv.org/abs/2508.21085}.
+
+\bibitem[Barnett et~al.(2024)Barnett, Kurniawan, Thudumu, Brannelly, and
+  Abdelrazek]{barnett2024seven}
+Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, and
+  Mohamed Abdelrazek.
+\newblock {Seven Failure Points When Engineering a Retrieval Augmented
+  Generation System}.
+\newblock arXiv:2401.05856, 2024.
+\newblock URL \url{https://arxiv.org/abs/2401.05856}.
+
+\bibitem[Chen et~al.(2024)Chen, Xiao, Zhang, Luo, Lian, and Liu]{chen2024bgem3}
+Jianlv Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, and Zheng Liu.
+\newblock {M3-Embedding: Multi-Linguality, Multi-Functionality,
+  Multi-Granularity Text Embeddings Through Self-Knowledge Distillation}.
+\newblock arXiv:2402.03216, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.03216}.
+
+\bibitem[Chen et~al.(2026)Chen, Liu, Xie, Liang, Chen, and Wang]{chen2026raise}
+Zhen Chen, Yibing Liu, Weihao Xie, Yu~Liang, Peilin Chen, and Shiqi Wang.
+\newblock {RAISE: RAG Design as an Architecture Search Problem}.
+\newblock arXiv:2605.30029, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.30029}.
+
+\bibitem[Cormack et~al.(2009)Cormack, Clarke, and Buettcher]{cormack2009rrf}
+Gordon~V. Cormack, Charles L.~A. Clarke, and Stefan Buettcher.
+\newblock {Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank
+  Learning Methods}.
+\newblock In \emph{Proceedings of the 32nd International ACM SIGIR Conference
+  on Research and Development in Information Retrieval}, pages 758--759, 2009.
+\newblock URL \url{https://doi.org/10.1145/1571941.1572114}.
+
+\bibitem[Efron and Tibshirani(1994)]{efron1993bootstrap}
+Bradley Efron and Robert~J. Tibshirani.
+\newblock \emph{{An Introduction to the Bootstrap}}.
+\newblock Chapman and Hall/CRC, 1994.
+\newblock URL \url{https://doi.org/10.1201/9780429246593}.
+
+\bibitem[Feric et~al.(2026)Feric, Taherin, Ren, Wang, Dy, and
+  Kaeli]{feric2026ragmark}
+Zlatan Feric, Amir Taherin, Bin Ren, Yanzhi Wang, Jennifer Dy, and David Kaeli.
+\newblock {RAGMark: A Comprehensive Framework for Benchmarking
+  Retrieval-Augmented Generation Systems}.
+\newblock arXiv:2609.05760, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.05760}.
+
+\bibitem[Formal et~al.(2021)Formal, Piwowarski, and
+  Clinchant]{formal2021splade}
+Thibault Formal, Benjamin Piwowarski, and St{\'{e}}phane Clinchant.
+\newblock {SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking}.
+\newblock arXiv:2107.05720, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.05720}.
+
+\bibitem[{Gemma Team}(2026)]{gemma2026gemma4}
+{Gemma Team}.
+\newblock {Gemma 4 Technical Report}.
+\newblock arXiv:2607.02770, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.02770}.
+
+\bibitem[Holm(1979)]{holm1979}
+Sture Holm.
+\newblock {A Simple Sequentially Rejective Multiple Test Procedure}.
+\newblock \emph{Scandinavian Journal of Statistics}, 6:\penalty0 65--70, 1979.
+
+\bibitem[Hsia et~al.(2024)Hsia, Shaikh, Wang, and Neubig]{hsia2024ragged}
+Jennifer Hsia, Afreen Shaikh, Zhiruo Wang, and Graham Neubig.
+\newblock {RAGGED: Towards Informed Design of Scalable and Stable RAG Systems}.
+\newblock arXiv:2403.09040, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.09040}.
+
+\bibitem[Jeong et~al.(2024)Jeong, Baek, Cho, Hwang, and
+  Park]{jeong2024adaptive}
+Soyeong Jeong, Jinheon Baek, Sukmin Cho, Sung~Ju Hwang, and Jong~C. Park.
+\newblock {Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language
+  Models through Question Complexity}.
+\newblock arXiv:2403.14403, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.14403}.
+
+\bibitem[Kim et~al.(2024)Kim, Kim, Han, and Eibich]{kim2024autorag}
+Dongkyu Kim, Byoungwook Kim, Donggeon Han, and Matou{\v{s}} Eibich.
+\newblock {AutoRAG: Automated Framework for optimization of Retrieval Augmented
+  Generation Pipeline}.
+\newblock arXiv:2410.20878, 2024.
+\newblock URL \url{https://arxiv.org/abs/2410.20878}.
+
+\bibitem[Krishna et~al.(2024)Krishna, Krishna, Mohananey, Schwarcz, Stambler,
+  Upadhyay, and Faruqui]{krishna2025frames}
+Satyapriya Krishna, Kalpesh Krishna, Anhad Mohananey, Steven Schwarcz, Adam
+  Stambler, Shyam Upadhyay, and Manaal Faruqui.
+\newblock {Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented
+  Generation}.
+\newblock arXiv:2409.12941, 2024.
+\newblock URL \url{https://arxiv.org/abs/2409.12941}.
+
+\bibitem[Kumar et~al.(2026)Kumar, Bhope, Behre, Khan, and
+  Gupta]{kumar2026audit}
+Anjishnu Kumar, Rahul~Atul Bhope, Piyush Behre, Omar~Zia Khan, and Ankur Gupta.
+\newblock {Are We Done with Multi-Hop RAG? An Evidence-Ladder Audit of Five QA
+  Benchmarks}.
+\newblock arXiv:2612.35738, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.35738}.
+
+\bibitem[Kwiatkowski et~al.(2019)Kwiatkowski, Palomaki, Redfield, Collins,
+  Parikh, Alberti, Epstein, Polosukhin, Devlin, Lee, Toutanova, Jones, Kelcey,
+  Chang, Dai, Uszkoreit, Le, and Petrov]{kwiatkowski2019nq}
+Tom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur
+  Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin,
+  Kenton Lee, Kristina Toutanova, Llion Jones, Matthew Kelcey, Ming-Wei Chang,
+  Andrew~M. Dai, Jakob Uszkoreit, Quoc Le, and Slav Petrov.
+\newblock {Natural Questions: A Benchmark for Question Answering Research}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  7:\penalty0 453--466, 2019.
+\newblock URL \url{https://doi.org/10.1162/tacl_a_00276}.
+
+\bibitem[Levy et~al.(2026)Levy, Shlomov, and Choshen]{levy2026lasagna}
+Ido Levy, Segev Shlomov, and Leshem Choshen.
+\newblock {Retrieval Augmented Generation Compositionality}.
+\newblock arXiv:2610.29722, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.29722}.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal,
+  K{\"{u}}ttler, Lewis, Yih, Rockt{\"{a}}schel, et~al.]{lewis2020rag}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+  Karpukhin, Naman Goyal, Heinrich K{\"{u}}ttler, Mike Lewis, Wen-tau Yih, Tim
+  Rockt{\"{a}}schel, et~al.
+\newblock {Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}.
+\newblock arXiv:2005.11401, 2020.
+\newblock URL \url{https://arxiv.org/abs/2005.11401}.
+
+\bibitem[Li et~al.(2026)Li, Zhou, Xu, Chen, Waddington, Sundararaman, Franke,
+  and Huang]{li2026ragperf}
+Shaobo Li, Yirui Zhou, Yuan Xu, Kevin Chen, Daniel Waddington, Swaminathan
+  Sundararaman, Hubertus Franke, and Jian Huang.
+\newblock {RAGPerf: An End-to-End Benchmarking Framework for
+  Retrieval-Augmented Generation Systems}.
+\newblock arXiv:2603.10765, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.10765}.
+
+\bibitem[Li et~al.(2025)Li, Stenzel, Eickhoff, and Bahrainian]{li2025best}
+Siran Li, Linus Stenzel, Carsten Eickhoff, and Seyed~Ali Bahrainian.
+\newblock {Enhancing Retrieval-Augmented Generation: A Study of Best
+  Practices}.
+\newblock arXiv:2501.07391, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.07391}.
+
+\bibitem[Liu et~al.(2024)Liu, Ding, Zhang, Xie, and Huang]{liu2024cofe}
+Jintao Liu, Ruixue Ding, Linhao Zhang, Pengjun Xie, and Fie Huang.
+\newblock {CoFE-RAG: A Comprehensive Full-chain Evaluation Framework for
+  Retrieval-Augmented Generation with Enhanced Data Diversity}.
+\newblock arXiv:2410.12248, 2024.
+\newblock URL \url{https://arxiv.org/abs/2410.12248}.
+
+\bibitem[{OpenAI}(2025)]{openai2025gptoss}
+{OpenAI}.
+\newblock {gpt-oss-120b \& gpt-oss-20b Model Card}.
+\newblock arXiv:2508.10925, 2025.
+\newblock URL \url{https://arxiv.org/abs/2508.10925}.
+
+\bibitem[Robertson and Zaragoza(2009)]{robertson2009bm25}
+Stephen Robertson and Hugo Zaragoza.
+\newblock {The Probabilistic Relevance Framework: BM25 and Beyond}.
+\newblock \emph{Foundations and Trends in Information Retrieval}, 2009.
+\newblock URL \url{https://doi.org/10.1561/1500000019}.
+
+\bibitem[Stobieniecka et~al.(2026)Stobieniecka, Wola{\'{n}}ski, Awrahman,
+  Wieciech, Czelej, and Velasquez]{stobieniecka2026causal}
+Wioletta Stobieniecka, {\L}ukasz Wola{\'{n}}ski, Zmnako Awrahman, Bartosz
+  Wieciech, Marcin Czelej, and Victor Hugo~Jaramillo Velasquez.
+\newblock {Optimizing RAG Performance through Regime-Dependent Causal
+  Modeling}.
+\newblock arXiv:2612.26285, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.26285}.
+
+\bibitem[Sun et~al.(2026)Sun, Rahmfeld, Weaver, Chen, Desai, Huang, and
+  Butler]{sun2026enterprise}
+Yuhong Sun, Joachim Rahmfeld, Chris Weaver, Weijia Chen, Roshan Desai, Wenxi
+  Huang, and Mark~H. Butler.
+\newblock {EnterpriseRAG-Bench: A RAG Benchmark for Company Internal
+  Knowledge}.
+\newblock arXiv:2605.05253, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.05253}.
+
+\bibitem[Tian et~al.(2026)Tian, Feng, Wen, Li, Zhu, and
+  Chen]{tian2026ragexplorer}
+Haoyu Tian, Yingchaojie Feng, Zhen Wen, Haoxuan Li, Minfeng Zhu, and Wei Chen.
+\newblock {RAGExplorer: A Visual Analytics System for the Comparative Diagnosis
+  of RAG Systems}.
+\newblock arXiv:2601.12991, 2026.
+\newblock URL \url{https://arxiv.org/abs/2601.12991}.
+
+\bibitem[Trivedi et~al.(2022)Trivedi, Balasubramanian, Khot, and
+  Sabharwal]{trivedi2023ircot}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+\newblock {Interleaving Retrieval with Chain-of-Thought Reasoning for
+  Knowledge-Intensive Multi-Step Questions}.
+\newblock arXiv:2212.10509, 2022.
+\newblock URL \url{https://arxiv.org/abs/2212.10509}.
+
+\bibitem[Wang et~al.(2024)Wang, Wang, Gao, Zhang, Wu, Xu, Shi, Wang, Li, Qian,
+  et~al.]{wang2024best}
+Xiaohua Wang, Zhenghua Wang, Xuan Gao, Feiran Zhang, Yixin Wu, Zhibo Xu,
+  Tianyuan Shi, Zhengyuan Wang, Shizheng Li, Qi~Qian, et~al.
+\newblock {Searching for Best Practices in Retrieval-Augmented Generation}.
+\newblock arXiv:2407.01219, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.01219}.
+
+\bibitem[Wei et~al.(2026)Wei, Huang, Xu, Zhang, and Ouyang]{wei2026beyond}
+Jiaqi Wei, Wenxuan Huang, Chengdong Xu, Xiang Zhang, and Wanli Ouyang.
+\newblock {Beyond Retrieval Failure: Understanding Why LLMs Miss Evidence in
+  Multi-Hop RAG}.
+\newblock arXiv:2610.21184, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.21184}.
+
+\bibitem[Yan et~al.(2024)Yan, Gu, Zhu, and Ling]{yan2024crag}
+Shi-Qi Yan, Jia-Chen Gu, Yun Zhu, and Zhen-Hua Ling.
+\newblock {Corrective Retrieval Augmented Generation}.
+\newblock arXiv:2401.15884, 2024.
+\newblock URL \url{https://arxiv.org/abs/2401.15884}.
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
+  Lv, et~al.]{qwen2025qwen3}
+An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen
+  Yu, Chang Gao, Chengen Huang, Chenxu Lv, et~al.
+\newblock {Qwen3 Technical Report}.
+\newblock arXiv:2505.09388, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.09388}.
+
+\bibitem[Yao et~al.(2022)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao]{yao2023react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+  and Yuan Cao.
+\newblock {ReAct: Synergizing Reasoning and Acting in Language Models}.
+\newblock arXiv:2210.03629, 2022.
+\newblock URL \url{https://arxiv.org/abs/2210.03629}.
+
+\bibitem[Zhang et~al.(2024)Zhang, Mao, Luo, Luo, Hao, Cao, Jiang, Chen, Liu,
+  Yan, et~al.]{zhang2024xrag}
+Qili Zhang, Qianren Mao, Yangyifei Luo, Yashuo Luo, Hanwen Hao, Zhilong Cao,
+  Weifeng Jiang, Zhijun Chen, Junnan Liu, Feng Yan, et~al.
+\newblock {XRAG: eXamining the Core -- Benchmarking Foundational Components in
+  Advanced Retrieval-Augmented Generation}.
+\newblock arXiv:2412.15529, 2024.
+\newblock URL \url{https://arxiv.org/abs/2412.15529}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Li, Long, Zhang, Lin, Yang, Xie, Yang, Liu,
+  Lin, et~al.]{zhang2025qwenembed}
+Yanzhao Zhang, Mingxin Li, Dingkun Long, Xin Zhang, Huan Lin, Baosong Yang,
+  Pengjun Xie, An~Yang, Dayiheng Liu, Junyang Lin, et~al.
+\newblock {Qwen3 Embedding: Advancing Text Embedding and Reranking Through
+  Foundation Models}.
+\newblock arXiv:2506.05176, 2025.
+\newblock URL \url{https://arxiv.org/abs/2506.05176}.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, et~al.]{zheng2023judge}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, et~al.
+\newblock {Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena}.
+\newblock arXiv:2306.05685, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.05685}.
+
+\end{thebibliography}

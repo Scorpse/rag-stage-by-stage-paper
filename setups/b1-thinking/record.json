@@ -1,0 +1,27 @@
+{
+  "id": "b1-thinking",
+  "stage": "baseline",
+  "change": "b0-baseline-v2 with the model thinking before it answers",
+  "compare_with": "b1-thinking",
+  "port": 28832,
+  "subnet": "10.77.33.0/24",
+  "compose_project": "rag-study-b1-thinking",
+  "answer_instructions": "Answer from the supplied sources. Cite sources as [1], [2]. If the sources do not contain the answer, reply exactly: Not in the sources.",
+  "app_commit": "5464ac6c574e9257131258bc203c3506bc6989cf",
+  "app_has_uncommitted_changes": false,
+  "app_source_sha256": "1c8fe4f01ed06115c88e552cc7d2f6675694776c1f862b168a3afb2ee3c272c7",
+  "app_warnings": [
+    "Sentence Transformers: the generated setup installs this component's declared packages on the destination."
+  ],
+  "generated": true,
+  "bundle_sha256": "2babc105a7a5abfd0d9c0d1cef7835c42d6f55376df7a89eabccf67fd08a1f89",
+  "bundle_bytes": 1125604,
+  "python_packages": [
+    "torch==2.9.1",
+    "transformers==4.57.3",
+    "huggingface-hub==0.36.2",
+    "sentence-transformers>=5,<6"
+  ],
+  "system_packages": [],
+  "credential_variables": []
+}

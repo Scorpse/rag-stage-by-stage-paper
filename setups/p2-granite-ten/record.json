@@ -1,0 +1,28 @@
+{
+  "id": "p2-granite-ten",
+  "stage": "passages",
+  "change": "granite-embedding-reranker-english-r2 on 40 candidates, and 10 passages to the generator",
+  "compare_with": "b1-thinking",
+  "port": 28835,
+  "subnet": "10.77.36.0/24",
+  "compose_project": "rag-study-p2-granite-ten",
+  "answer_instructions": "Answer from the supplied sources. Cite sources as [1], [2]. If the sources do not contain the answer, reply exactly: Not in the sources.",
+  "app_commit": "5464ac6c574e9257131258bc203c3506bc6989cf",
+  "app_has_uncommitted_changes": false,
+  "app_source_sha256": "1c8fe4f01ed06115c88e552cc7d2f6675694776c1f862b168a3afb2ee3c272c7",
+  "app_warnings": [
+    "Sentence Transformers: the generated setup installs this component's declared packages on the destination.",
+    "Sentence Transformers: the generated setup installs this component's declared packages on the destination."
+  ],
+  "generated": true,
+  "bundle_sha256": "b4cf8baa29db79b32e0eb50a4e7cd7b4f28346e9ed96695d080e82c1d505ce79",
+  "bundle_bytes": 1125892,
+  "python_packages": [
+    "torch==2.9.1",
+    "transformers==4.57.3",
+    "huggingface-hub==0.36.2",
+    "sentence-transformers>=5,<6"
+  ],
+  "system_packages": [],
+  "credential_variables": []
+}

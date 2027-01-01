@@ -1,0 +1,28 @@
+{
+  "id": "l5-granite-crag",
+  "stage": "loop",
+  "change": "granite-embedding-reranker-english-r2 on 40 candidates, and CRAG that judges the 5 passages together and searches once more for what is missing",
+  "compare_with": "r3-granite",
+  "port": 28836,
+  "subnet": "10.77.37.0/24",
+  "compose_project": "rag-study-l5-granite-crag",
+  "answer_instructions": "Answer from the supplied sources. Cite sources as [1], [2]. If the sources do not contain the answer, reply exactly: Not in the sources.",
+  "app_commit": "076de34bba7665a9d2deead989797c2b49fe8d12",
+  "app_has_uncommitted_changes": false,
+  "app_source_sha256": "545e544af3b563726bed04f0ccec6cb5dbb171e785ca556851fce7eca2c9f4ec",
+  "app_warnings": [
+    "Sentence Transformers: the generated setup installs this component's declared packages on the destination.",
+    "Sentence Transformers: the generated setup installs this component's declared packages on the destination."
+  ],
+  "generated": true,
+  "bundle_sha256": "eaaefc87a67d134391885e9063822e9fce5269071c54b25c1dec5ffb3d5e8a1e",
+  "bundle_bytes": 1128524,
+  "python_packages": [
+    "torch==2.9.1",
+    "transformers==4.57.3",
+    "huggingface-hub==0.36.2",
+    "sentence-transformers>=5,<6"
+  ],
+  "system_packages": [],
+  "credential_variables": []
+}

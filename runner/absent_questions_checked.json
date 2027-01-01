@@ -1,0 +1,49 @@
+{
+ "note": "All 116 absent questions of both halves were checked on 30 December 2026, after the unseen half was graded. Rule: the expected answer is stated in an article of the collection, about the subject of the question. Questions not listed have no such article that the search found.",
+ "answered": [
+  {
+   "id": "nq--2528164310441623185",
+   "half": "unseen",
+   "article": "List of Olympic medalists in figure skating",
+   "text": "2018 Pyeongchang details | Yuzuru Hanyu Japan"
+  },
+  {
+   "id": "nq--4907737409043643902",
+   "half": "unseen",
+   "article": "Hideki Matsuyama",
+   "text": "On 4 December 2016, Matsuyama won the Hero World Challenge in the Bahamas."
+  },
+  {
+   "id": "nq--5775387077145633620",
+   "half": "unseen",
+   "article": "Birdman (film)",
+   "text": "featured Philippe Petit crossing the Twin Towers on a tightrope"
+  },
+  {
+   "id": "nq--6560319052930436991",
+   "half": "unseen",
+   "article": "Meredith Grey",
+   "text": "The plane crash kills Lexie and her boyfriend Mark Sloan"
+  },
+  {
+   "id": "nq--4954940607558097452",
+   "half": "working",
+   "article": "List of most streamed songs on Spotify",
+   "text": "\"Where Are Ü Now\" | Jack Ü with Justin Bieber | ... | February 27, 2015"
+  },
+  {
+   "id": "nq--896127746191949637",
+   "half": "working",
+   "article": "List of best-selling books",
+   "text": "The Hunger Games | Suzanne Collins | English | 2008"
+  }
+ ],
+ "doubtful": [
+  {
+   "id": "nq-4046851836203380467",
+   "half": "unseen",
+   "article": "Rehabilitation of Offenders Act 1974",
+   "text": "Spent criminal convictions are protected by s. 2 and s. 56 of the Data Protection Act 1998"
+  }
+ ]
+}
