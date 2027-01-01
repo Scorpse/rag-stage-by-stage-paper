@@ -1,6 +1,6 @@
 # RAG stage by stage
 
-Scripts, settings and records of the study "RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?" by Adrian Teodorescu. The paper is `paper/latex/main.pdf`.
+Scripts, settings and records of the study "RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?" by Adrian Teodorescu ([ORCID 0009-0003-1585-0534](https://orcid.org/0009-0003-1585-0534)). The paper is `paper/latex/main.pdf`.
 
 | Folder | Content |
 | --- | --- |
