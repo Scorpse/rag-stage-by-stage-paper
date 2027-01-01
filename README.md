@@ -1,10 +1,10 @@
 # RAG stage by stage
 
-Scripts, settings and records of the study "RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?" by Adrian Teodorescu. The paper is `paper/arxiv/main.pdf`.
+Scripts, settings and records of the study "RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?" by Adrian Teodorescu. The paper is `paper/latex/main.pdf`.
 
 | Folder | Content |
 | --- | --- |
-| `paper/arxiv/` | The paper, its source, and the scripts that make its figures and tables |
+| `paper/latex/` | The paper, its source, and the scripts that make its figures and tables |
 | `runner/` | Builds the questions, asks every setup, grades, counts where answers were lost |
 | `runner/METHOD.md` | The rules fixed before the first measurement, and every later change with its date and reason |
 | `runner/ROUNDS.md` | All rounds with their numbers, including the methods that gained nothing |
@@ -30,7 +30,7 @@ BASELINE=b0-baseline-v3 python report.py main app gemma4:12b-it-q4_K_M
 python report.py main qwen3:14b gemma4:12b-it-q4_K_M
 ```
 
-The questions are rebuilt exactly: `questions.jsonl` must have the sha256 `6cf721d4235efe57e5cee9bd515125adbdd8ad9c4f79220f700c3113b827370e` and `docs.jsonl` `29dc9e2e8dd44e15211695d9dd07fa98831d6edb26935c1d120947854dbc188f`. The second to last command covers the first five setups and the later ones together, so its corrected p values can differ from the paper, which corrects within each round. `paper/arxiv/make_data.py` computes the paper's own comparisons.
+The questions are rebuilt exactly: `questions.jsonl` must have the sha256 `6cf721d4235efe57e5cee9bd515125adbdd8ad9c4f79220f700c3113b827370e` and `docs.jsonl` `29dc9e2e8dd44e15211695d9dd07fa98831d6edb26935c1d120947854dbc188f`. The second to last command covers the first five setups and the later ones together, so its corrected p values can differ from the paper, which corrects within each round. `paper/latex/make_data.py` computes the paper's own comparisons.
 
 ## Run it again
 
