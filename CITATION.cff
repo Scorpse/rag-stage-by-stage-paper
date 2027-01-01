@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this work, please cite the paper.
+title: "Code, settings and records of RAG Stage by Stage"
+type: software
+license: Apache-2.0
+repository-code: https://github.com/Scorpse/rag-stage-by-stage-paper
+authors:
+  - &author
+    family-names: Teodorescu
+    given-names: Adrian Mircea
+    orcid: https://orcid.org/0009-0003-1585-0534
+preferred-citation:
+  type: article
+  title: "RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?"
+  year: 2027
+  month: 1
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25875662
+  authors:
+    - *author

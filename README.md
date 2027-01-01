@@ -1,6 +1,6 @@
 # RAG stage by stage
 
-Scripts, settings and records of the study "RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?" by Adrian Mircea Teodorescu ([ORCID 0009-0003-1585-0534](https://orcid.org/0009-0003-1585-0534)). The paper is `paper/latex/main.pdf`.
+Scripts, settings and records of the study "RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?" by Adrian Mircea Teodorescu ([ORCID 0009-0003-1585-0534](https://orcid.org/0009-0003-1585-0534)). The paper is `paper/latex/main.pdf`, published as a preprint at [doi.org/10.5281/zenodo.25875662](https://doi.org/10.5281/zenodo.25875662).
 
 | Folder | Content |
 | --- | --- |
@@ -42,7 +42,11 @@ No data set is stored here. The scripts download fixed versions: Natural Questio
 
 ## Licence
 
-Apache 2.0 for the code, the settings and the records (`LICENSE`). It does not cover the text and figures of the paper, whose rights stay with the author, nor the data sets, which keep their own licences.
+Apache 2.0 for the code, the settings and the records (`LICENSE`). It does not cover the text and figures of the paper, whose licence is named on its Zenodo page, nor the data sets, which keep their own licences.
+
+## Cite
+
+Teodorescu, A. M. (2027). *RAG Stage by Stage: Does Counting Lost Answers Show What to Fix?* Zenodo. https://doi.org/10.5281/zenodo.25875662
 
 ## Interests
 
